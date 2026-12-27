@@ -1,0 +1,20 @@
+200 text/event-stream True
+29 events in 1.60s
+event: token
+data: API 
+
+event: token
+data: keys 
+
+...
+event: done
+data: <article class="msg assistant" id="message-16">
+data:   <div class="body">API keys must be rotated every 90 days, and a key e...
+data:     <ol class="citations">
+data:         <li>[1] api-usage-policy.md &rsaquo; API keys</li>
+data:         <li>[2] security-policy.md &rsaquo; Reporting incidents</li>
+data:     </ol>
+data: </article>
+
+1 assistant message
+reconnect replays 1 event

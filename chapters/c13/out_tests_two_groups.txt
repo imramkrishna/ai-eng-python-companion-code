@@ -1,0 +1,6 @@
+winter vs monsoon: n=89/116  means 79.7 vs 9.9  medians 81.0 vs 10.0
+  Welch t=67.28 df=89.0 p=3.99e-78  diff 95% CI [67.7, 71.8]  g=10.77
+  Mann-Whitney U=10324 p=1.47e-34  P(A>B)=1.00
+pre- vs post-monsoon: n=90/59  means 27.1 vs 25.7  medians 17.2 vs 19.6
+  Welch t=0.51 df=139.6 p=0.609  diff 95% CI [-4.0, 6.9]  g=0.08
+  Mann-Whitney U=2684 p=0.91  P(A>B)=0.51

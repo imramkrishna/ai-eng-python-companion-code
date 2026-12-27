@@ -1,0 +1,24 @@
+>>> from datetime import datetime, timedelta
+>>> def hours(start, end):
+...     print("starting")
+...     current = start
+...     while current < end:
+...         yield current  # pause here, hand out a value
+...         current += timedelta(hours=1)
+...     print("done")
+...
+>>> gen = hours(datetime(2025, 1, 1, 0), datetime(2025, 1, 1, 2))
+>>> type(gen).__name__  # nothing printed: the body has not started
+'generator'
+>>> next(gen)
+starting
+datetime.datetime(2025, 1, 1, 0, 0)
+>>> next(gen)
+datetime.datetime(2025, 1, 1, 1, 0)
+>>> next(gen)
+Traceback (most recent call last):
+  ...
+StopIteration
+>>> values = ["83.8", "", "120.4", "78.1"]
+>>> sum(float(v) for v in values if v)  # a generator expression, no list built
+282.3

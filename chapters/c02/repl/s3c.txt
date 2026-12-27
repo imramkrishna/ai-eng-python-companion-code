@@ -1,0 +1,10 @@
+raw = "  KATHMANDU , 10.4 km/h "
+city, wind = raw.split(",")
+city.strip().title()
+wind.strip().split()
+wind.strip().removesuffix(" km/h")
+station = "KTM-0042-2025"
+station[:3], station[4:8], station[-4:], station[::-1]
+station[0] = "P"
+" | ".join(["Kathmandu", "Pokhara", "Dharan"])
+"KATHMANDU".casefold() == "Kathmandu".casefold()

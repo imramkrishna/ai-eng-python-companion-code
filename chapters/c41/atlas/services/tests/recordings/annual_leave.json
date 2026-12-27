@@ -1,0 +1,9 @@
+{
+  "recorded_with": "openai:gpt-5.4-mini",
+  "question": "How many days of annual leave do I get?",
+  "message": {
+    "content": "You get 18 working days of annual leave per year [1].",
+    "response_metadata": {"finish_reason": "stop", "model_name": "gpt-5.4-mini"},
+    "usage_metadata": {"input_tokens": 212, "output_tokens": 14, "total_tokens": 226}
+  }
+}

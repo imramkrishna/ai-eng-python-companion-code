@@ -1,0 +1,21 @@
+<facts period="{{ facts.period }}" compared_with="{{ facts.previous_period }}">
+PM2.5 values are in µg/m³. mean is the mean of valid daily means. change_pct is
+the percent change in mean versus {{ facts.previous_period }}. worst_mean is the
+daily mean on worst_date.
+
+city,mean,change_pct,worst_date,worst_mean,unhealthy_days,valid_days,insufficient_days
+{% for c in facts.cities %}
+{% set change = c.change_pct if c.change_pct is not none else "n/a" %}
+{{ [c.city, c.pm25_mean, change, c.worst_date, c.worst_pm25, c.unhealthy_days,
+    c.valid_days, c.insufficient_days] | join(",") }}
+{% endfor %}
+
+Highest mean: {{ facts.highest_city }}. Lowest mean: {{ facts.cleanest_city }}.
+unhealthy_days counts days whose category was Unhealthy or worse.
+</facts>
+
+<guidance>
+{{ guidance }}
+</guidance>
+
+Write the narrative summary for {{ facts.period }}.

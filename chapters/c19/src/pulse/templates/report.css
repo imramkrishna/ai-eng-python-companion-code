@@ -1,0 +1,23 @@
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm;
+  @top-right { content: "Pulse Labs · Internal"; font-size: 8pt; color: #8a94a6; }
+  @bottom-center { content: "Page " counter(page) " of " counter(pages);
+    font-size: 8pt; color: #8a94a6; }
+}
+html { font: 9.5pt/1.4 "Inter", "DejaVu Sans", sans-serif; color: #1b2a41; }
+h1 { font-size: 20pt; margin: 0; }
+h2 { font-size: 12pt; border-bottom: 1px solid #dde3ea; break-after: avoid; }
+.meta, figcaption, footer { color: #5b6677; font-size: 8pt; }
+.cards { display: flex; gap: 6pt; }
+.card { flex: 1; border: 1px solid #dde3ea; border-top: 5pt solid; padding: 4pt 8pt; }
+.card p { margin: 2pt 0; }
+.big { font-size: 16pt; font-weight: 700; }
+figure { margin: 8pt 0; break-inside: avoid; }
+figure img { width: 100%; }
+table { width: 100%; border-collapse: collapse; break-inside: avoid; }
+thead { display: table-header-group; }  /* repeat headers on every page */
+th { text-align: left; background: #f1f4f8; }
+th, td { padding: 3pt 5pt; border-bottom: 1px solid #e3e8ee; }
+.warn { color: #c2414b; font-weight: 700; }
+@media screen { body { max-width: 190mm; margin: 24px auto; } }

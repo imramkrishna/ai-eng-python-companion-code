@@ -1,0 +1,20 @@
+>>> from functools import partial
+>>> from s1_params import air_quality_params
+>>> kathmandu_pm25 = partial(air_quality_params, 27.7172, 85.324, fields=("pm2_5",))
+>>> kathmandu_pm25("2025-01-01")["hourly"]
+'pm2_5'
+>>> kathmandu_pm25.func.__name__, kathmandu_pm25.args, kathmandu_pm25.keywords
+('air_quality_params', (27.7172, 85.324), {'fields': ('pm2_5',)})
+>>> from functools import reduce
+>>> steps = [str.strip, str.lower, lambda s: s.replace(" ", "_")]
+>>> reduce(lambda acc, step: step(acc), steps, "  PM2.5 Hourly ")
+'pm2.5_hourly'
+>>> from convert import to_float
+>>> [to_float(v) for v in ("74.6", "ERR", " 10.4 km/h", "-999", 12, None)]
+[74.6, None, 10.4, None, 12.0, None]
+>>> to_float([1, 2])
+Traceback (most recent call last):
+  ...
+TypeError: cannot read a list as a number
+>>> sorted(t.__name__ for t in to_float.registry)
+['NoneType', 'float', 'int', 'object', 'str']

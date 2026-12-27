@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "-ra", "-m", "not eval and not live"]
+markers = [
+    "live: calls a real model provider (needs an API key; costs money)",
+    "eval: quality evaluation against the golden set (slow; nightly)",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["atlas_ai"]

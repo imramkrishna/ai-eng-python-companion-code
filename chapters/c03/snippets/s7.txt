@@ -1,0 +1,16 @@
+>>> from itertools import accumulate, batched, chain, groupby, islice, pairwise
+>>> list(islice(range(1_000_000_000), 3))  # first n of anything, lazily
+[0, 1, 2]
+>>> list(chain(["ktm-1", "ktm-2"], ["pkr-1"]))  # one stream from many
+['ktm-1', 'ktm-2', 'pkr-1']
+>>> list(accumulate([0.0, 1.2, 0.0, 3.4, 0.5]))  # running rainfall total
+[0.0, 1.2, 1.2, 4.6, 5.1]
+>>> list(batched(range(7), 3))  # chunks for bulk inserts
+[(0, 1, 2), (3, 4, 5), (6,)]
+>>> [b - a for a, b in pairwise([0, 1, 2, 6, 7])]  # gaps between neighbors
+[1, 1, 4, 1]
+>>> rows = [("Kathmandu", 83.8), ("Kathmandu", 120.4), ("Pokhara", 41.0)]
+>>> [(city, len(list(grp))) for city, grp in groupby(rows, key=lambda r: r[0])]
+[('Kathmandu', 2), ('Pokhara', 1)]
+>>> [k for k, _ in groupby(["Pokhara", "Kathmandu", "Pokhara"])]  # unsorted input!
+['Pokhara', 'Kathmandu', 'Pokhara']

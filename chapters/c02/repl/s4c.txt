@@ -1,0 +1,6 @@
+expected = {"Kathmandu", "Pokhara", "Biratnagar", "Bharatpur", "Dharan"}
+reported = {"Kathmandu", "Pokhara", "Dharan", "Itahari"}
+sorted(expected - reported)
+sorted(reported - expected)
+sorted(expected & reported), "Dharan" in reported
+set("kathmandu") <= set("abdhkmntu")

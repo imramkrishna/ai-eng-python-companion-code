@@ -1,0 +1,47 @@
+>>> hourly.groupby("city")["pm2_5"].mean().round(1)
+city
+Bharatpur     38.9
+Biratnagar    41.7
+Dharan        29.5
+Kathmandu     34.4
+Pokhara       22.7
+Name: pm2_5, dtype: float64
+>>> def p95(s: pd.Series) -> float:
+...     return s.quantile(0.95)
+...
+>>> summary = hourly.groupby(["city", "season"]).agg(
+...     pm25_mean=("pm2_5", "mean"),
+...     pm25_p95=("pm2_5", p95),
+...     hours_unhealthy=("pm25_hi", "sum"),
+...     valid_hours=("pm2_5", "count"),
+... )
+>>> summary.round(1).head(6)
+                         pm25_mean  pm25_p95  hours_unhealthy  valid_hours
+city       season                                                         
+Bharatpur  winter             94.1     148.4             1973         2108
+           pre-monsoon        30.4      80.3              382         2162
+           monsoon            10.1      17.5                0         2879
+           post-monsoon       28.2      67.2              166         1427
+Biratnagar winter            103.7     160.1             2033         2122
+           pre-monsoon        31.4      86.2              425         2153
+>>> summary.loc[("Kathmandu", "winter")]
+pm25_mean            79.678903
+pm25_p95            124.090000
+hours_unhealthy    1829.000000
+valid_hours        2152.000000
+Name: (Kathmandu, winter), dtype: float64
+>>> city_month_mean = hourly.groupby(["city", "month"])["pm2_5"].transform("mean")
+>>> hourly = hourly.assign(pm25_anomaly=hourly["pm2_5"] - city_month_mean)
+>>> hourly.loc[hourly["pm25_anomaly"].idxmax(), ["time", "city", "pm2_5", "pm25_anomaly"]]
+time            2025-01-07 07:00:00
+city                     Biratnagar
+pm2_5                         255.3
+pm25_anomaly             139.972984
+Name: 17671, dtype: object
+>>> len(hourly), len(city_month_mean)
+(43800, 43800)
+>>> complete = hourly.groupby(["city", "date"]).filter(
+...     lambda g: g["pm2_5"].notna().sum() >= 18
+... )
+>>> len(hourly) - len(complete)
+1008

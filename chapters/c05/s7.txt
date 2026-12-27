@@ -1,0 +1,10 @@
+>>> import os
+>>> from pulse.config import get_settings
+>>> settings = get_settings()
+>>> settings.cities
+>>> settings.data_dir
+>>> settings.model_dump(exclude={"database_url"})
+>>> os.environ["PULSE_CITIES"] = "Biratnagar"
+>>> get_settings().cities
+>>> get_settings.cache_clear()
+>>> get_settings().cities

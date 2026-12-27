@@ -1,0 +1,6 @@
+from station import Station
+ktm = Station("Kathmandu", 27.7172, 85.324, 1400)
+ktm.latitude, ktm.coordinates
+vars(ktm)
+ktm.latitude = 277.172
+ktm.coordinates = (0.0, 0.0)

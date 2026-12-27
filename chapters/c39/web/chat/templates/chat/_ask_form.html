@@ -1,0 +1,9 @@
+<form id="ask-form" class="ask"
+      hx-post="{% url 'chat:post' conversation.pk %}"
+      hx-target="#messages" hx-swap="beforeend scroll:bottom"
+      hx-disabled-elt="find button"
+      hx-on::after-request="if (event.detail.successful) this.reset()">
+  {{ form.question }}
+  {% for error in form.question.errors %}<p class="error">{{ error }}</p>{% endfor %}
+  <button type="submit">Ask</button>
+</form>

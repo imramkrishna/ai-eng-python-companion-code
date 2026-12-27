@@ -1,0 +1,273 @@
+20:38:40.714 | INFO    | prefect - Starting temporary server on http://127.0.0.1:8143
+See https://www.prefect.io/docs/v3/concepts/server#how-to-guides for more information on running a dedicated Prefect server.
+20:38:44.775 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+20:38:44.788 | INFO    | Flow run 'persimmon-camel' - Beginning flow run 'persimmon-camel' for flow 'pulse-daily'
+20:38:44.821 | INFO    | Task run 'fetch_city-56c' - Finished in state Completed()
+20:38:44.826 | INFO    | Task run 'fetch_city-618' - Task run failed with exception: ConnectionError('upstream timed out') - Retry 1/3 will start 1 second(s) from now
+20:38:45.829 | INFO    | Task run 'fetch_city-618' - Finished in state Completed()
+20:38:45.834 | INFO    | Task run 'fetch_city-fe9' - Finished in state Completed()
+20:38:45.840 | INFO    | Task run 'fetch_city-67a' - Finished in state Completed()
+20:38:45.844 | INFO    | Task run 'fetch_city-38c' - Finished in state Completed()
+20:38:45.847 | INFO    | Flow run 'persimmon-camel' - loaded 120 rows for 2025-03-14
+20:38:45.900 | INFO    | Flow run 'persimmon-camel' - Finished in state Completed()
+20:38:45.923 | INFO    | prefect - Stopping temporary server on http://127.0.0.1:8143
+20:38:46.097 | ERROR   | prefect.server.services.task_run_recorder - Error flushing 1 events (1 to retry, 0 dropped)
+Traceback (most recent call last):
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/database/interface.py", line 168, in session_context
+    yield session
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/services/task_run_recorder.py", line 663, in _record_bulk_task_run_events
+    await _insert_task_run_states(session, [tr.task_run for tr in all_task_runs])
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/services/task_run_recorder.py", line 286, in _insert_task_run_states
+    await session.execute(
+    ...<16 lines>...
+    )
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/ext/asyncio/session.py", line 652, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/util/concurrency.py", line 214, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2555, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2445, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1341, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2364, in _handle_dbapi_exception
+    self.invalidate(e)
+    ~~~~~~~~~~~~~~~^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 796, in invalidate
+    pool_proxied_connection.invalidate(exception)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1566, in invalidate
+    self._connection_record.invalidate(e=e, soft=soft)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 833, in invalidate
+    self.__close(terminate=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 926, in __close
+    self.__pool._close_connection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.dbapi_connection, terminate=terminate
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 370, in _close_connection
+    self._dialect.do_terminate(connection)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 395, in do_terminate
+    dbapi_connection.terminate()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/connectors/asyncio.py", line 458, in terminate
+    await_(asyncio.shield(self._terminate_graceful_close()))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/util/concurrency.py", line 171, in await_
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/util/concurrency.py", line 209, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+asyncio.exceptions.CancelledError: Cancelled via cancel scope 7f0037e04c30 by <Task cancelling name='Task-13' coro=<Consumer.run() running at /home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/utilities/messaging/memory.py:351> cb=[Task.task_wakeup(), Task.task_wakeup()]>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/services/task_run_recorder.py", line 693, in flush
+    await record_bulk_task_run_events([item.event for item in batch])
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/services/task_run_recorder.py", line 402, in record_bulk_task_run_events
+    await _record_bulk_task_run_events(events)
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/services/task_run_recorder.py", line 486, in _record_bulk_task_run_events
+    async with db.session_context() as session:
+               ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/contextlib.py", line 235, in __aexit__
+    await self.gen.athrow(value)
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/database/interface.py", line 161, in session_context
+    async with session:
+               ^^^^^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/ext/asyncio/session.py", line 1379, in __aexit__
+    await _run_to_completion(self.close())
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/ext/asyncio/base.py", line 59, in _run_to_completion
+    result = await asyncio.shield(task)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+asyncio.exceptions.CancelledError: Cancelled via cancel scope 7f0037e04c30 by <Task cancelling name='Task-13' coro=<Consumer.run() running at /home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/utilities/messaging/memory.py:351> cb=[Task.task_wakeup(), Task.task_wakeup()]>
+20:38:46.488 | ERROR   | prefect.server.services.task_run_recorder - Error flushing 1 events (1 to retry, 0 dropped)
+Traceback (most recent call last):
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/database/interface.py", line 168, in session_context
+    yield session
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/services/task_run_recorder.py", line 619, in _record_bulk_task_run_events
+    await session.execute(upsert_statement)
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/ext/asyncio/session.py", line 652, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/util/concurrency.py", line 214, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2555, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2445, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        conn,
+        ^^^^^
+    )
+    ^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1341, in orm_execute_statement
+    result = conn.execute(
+        statement, params or {}, execution_options=execution_options
+    )
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2364, in _handle_dbapi_exception
+    self.invalidate(e)
+    ~~~~~~~~~~~~~~~^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 796, in invalidate
+    pool_proxied_connection.invalidate(exception)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1566, in invalidate
+    self._connection_record.invalidate(e=e, soft=soft)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 833, in invalidate
+    self.__close(terminate=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 926, in __close
+    self.__pool._close_connection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.dbapi_connection, terminate=terminate
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 370, in _close_connection
+    self._dialect.do_terminate(connection)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/dialects/sqlite/aiosqlite.py", line 395, in do_terminate
+    dbapi_connection.terminate()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/connectors/asyncio.py", line 458, in terminate
+    await_(asyncio.shield(self._terminate_graceful_close()))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/util/concurrency.py", line 171, in await_
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/util/concurrency.py", line 209, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+asyncio.exceptions.CancelledError: Cancelled via cancel scope 7f0037e04c30 by <Task cancelling name='Task-13' coro=<Consumer.run() running at /home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/utilities/messaging/memory.py:351> cb=[Task.task_wakeup(), Task.task_wakeup()]>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/services/task_run_recorder.py", line 693, in flush
+    await record_bulk_task_run_events([item.event for item in batch])
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/services/task_run_recorder.py", line 402, in record_bulk_task_run_events
+    await _record_bulk_task_run_events(events)
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/services/task_run_recorder.py", line 486, in _record_bulk_task_run_events
+    async with db.session_context() as session:
+               ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/contextlib.py", line 235, in __aexit__
+    await self.gen.athrow(value)
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/database/interface.py", line 161, in session_context
+    async with session:
+               ^^^^^^^
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/ext/asyncio/session.py", line 1379, in __aexit__
+    await _run_to_completion(self.close())
+  File "/home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/sqlalchemy/ext/asyncio/base.py", line 59, in _run_to_completion
+    result = await asyncio.shield(task)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+asyncio.exceptions.CancelledError: Cancelled via cancel scope 7f0037e04c30 by <Task cancelling name='Task-13' coro=<Consumer.run() running at /home/claude/work/c18/.venv-prefect/lib/python3.13/site-packages/prefect/server/utilities/messaging/memory.py:351> cb=[Task.task_wakeup(), Task.task_wakeup()]>

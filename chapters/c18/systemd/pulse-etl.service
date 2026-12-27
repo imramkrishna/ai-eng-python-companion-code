@@ -1,0 +1,13 @@
+[Unit]
+Description=Pulse daily ETL run
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=pulse
+WorkingDirectory=/opt/pulse
+Environment=TZ=Asia/Kathmandu
+EnvironmentFile=/etc/pulse/pulse.env
+ExecStart=/usr/local/bin/uv run --quiet python -m pulse.scheduler once
+TimeoutStartSec=45min

@@ -1,0 +1,8 @@
+>>> import sys
+>>> import pulse.doctor
+>>> sorted(name for name in sys.modules if name.startswith("pulse"))
+>>> pulse.doctor.__name__, pulse.doctor.__package__
+>>> pulse.doctor.__file__
+>>> [p for p in sys.path if "ai-eng-python" in p]
+>>> import pulse.doctor as again
+>>> again is sys.modules["pulse.doctor"]

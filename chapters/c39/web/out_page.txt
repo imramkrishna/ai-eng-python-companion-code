@@ -1,0 +1,19 @@
+GET page: 200 text/html; charset=utf-8
+POST question: 200
+<article class="msg user" id="message-15">
+  <div class="body">How often must API keys be rotated?</div>
+  
+</article>
+
+
+<article class="msg assistant pending" id="reply-to-15"
+         hx-ext="sse" sse-connect="/chat/messages/15/stream/"
+         sse-close="done">
+  <div class="body" sse-swap="token" hx-swap="beforeend"></div>
+  <div hidden sse-swap="done" hx-target="closest article" hx-swap="outerHTML"></div>
+</article>
+
+
+  <h1 id="conversation-title" hx-swap-oob="true">How often must API keys be rotated?</h1>
+POST too short: 200 #ask-form outerHTML
+['<textarea name="question" cols="40" rows="2" placeholder="Ask about Pulse Labs" maxlength="2000" minlength="3" required aria-invalid="true" aria-describedby="id_question_error" id="id_question">', '<p class="error">Ensure this value has at least 3 characters (it has 1).</p>']

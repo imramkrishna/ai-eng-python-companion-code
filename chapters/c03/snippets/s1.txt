@@ -1,0 +1,14 @@
+>>> def c_to_f(celsius):
+...     return celsius * 9 / 5 + 32
+...
+>>> type(c_to_f), c_to_f.__name__
+(<class 'function'>, 'c_to_f')
+>>> to_f = c_to_f  # a second name for the same object
+>>> to_f is c_to_f, to_f(25)
+(True, 77.0)
+>>> converters = {"F": c_to_f, "K": lambda c: c + 273.15}
+>>> [convert(25) for convert in converters.values()]
+[77.0, 298.15]
+>>> c_to_f.source = "Chapter 2"  # functions even carry attributes
+>>> c_to_f.__dict__
+{'source': 'Chapter 2'}

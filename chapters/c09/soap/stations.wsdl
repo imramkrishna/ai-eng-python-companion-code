@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns:tns="urn:example:himal-stations"
+             targetNamespace="urn:example:himal-stations">
+  <types>
+    <xsd:schema targetNamespace="urn:example:himal-stations"
+                elementFormDefault="qualified">
+      <xsd:element name="GetLatestReading">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="stationCode" type="xsd:string"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetLatestReadingResponse">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="stationCode" type="xsd:string"/>
+          <xsd:element name="observedAt" type="xsd:dateTime"/>
+          <xsd:element name="pm25" type="xsd:decimal"/>
+          <xsd:element name="pm10" type="xsd:decimal"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+  <message name="GetLatestReadingIn">
+    <part name="parameters" element="tns:GetLatestReading"/>
+  </message>
+  <message name="GetLatestReadingOut">
+    <part name="parameters" element="tns:GetLatestReadingResponse"/>
+  </message>
+  <portType name="StationPortType">
+    <operation name="GetLatestReading">
+      <input message="tns:GetLatestReadingIn"/>
+      <output message="tns:GetLatestReadingOut"/>
+    </operation>
+  </portType>
+  <binding name="StationBinding" type="tns:StationPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="GetLatestReading">
+      <soap:operation soapAction="urn:example:himal-stations/GetLatestReading"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+  <service name="StationService">
+    <port name="StationPort" binding="tns:StationBinding">
+      <soap:address location="http://127.0.0.1:8019/soap"/>
+    </port>
+  </service>
+</definitions>

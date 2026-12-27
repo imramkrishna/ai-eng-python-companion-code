@@ -1,0 +1,10 @@
+# Quality gates for the Atlas eval suite (Chapter 35). Raise them as Atlas improves;
+# lowering one needs a reviewer's approval in the pull request.
+[min]
+retrieval_hit_at_6 = 0.85
+citation_validity = 0.95
+groundedness = 0.90
+
+[max]
+p95_latency_s = 8.0
+cost_usd = 0.50

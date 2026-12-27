@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<main id="main" class="login">
+  <h1>Sign in to Atlas</h1>
+  <form method="post">{% csrf_token %}{{ form.as_p }}
+    <button type="submit">Sign in</button>
+  </form>
+</main>
+{% endblock %}

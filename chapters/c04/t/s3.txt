@@ -1,0 +1,14 @@
+class Source:
+    def __init__(self):
+        self.__calls = 0  # stored as _Source__calls
+    def fetch(self):
+        self.__calls += 1
+
+class CachedSource(Source):
+    def __init__(self):
+        super().__init__()
+        self.__calls = 0  # stored as _CachedSource__calls: no clash
+
+src = CachedSource()
+src.fetch()
+vars(src)

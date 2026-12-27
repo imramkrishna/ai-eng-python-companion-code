@@ -1,0 +1,12 @@
+hourly_buckets = [[]] * 3
+hourly_buckets[0].append(83.8)
+hourly_buckets
+hourly_buckets = [[] for _ in range(3)]
+hourly_buckets[0].append(83.8)
+hourly_buckets
+import copy
+config = {"cities": ["Kathmandu", "Pokhara"], "units": "metric"}
+shallow = config.copy()
+deep = copy.deepcopy(config)
+shallow["cities"].append("Dharan")
+config["cities"], deep["cities"]

@@ -1,0 +1,29 @@
+# /etc/systemd/system/atlas-web@.service: one unit, two instances (blue, green).
+[Unit]
+Description=Atlas web (%i slot)
+After=network-online.target postgresql.service redis-server.service
+Wants=network-online.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=atlas
+Group=atlas
+WorkingDirectory=/srv/atlas/slots/%i/web
+EnvironmentFile=/etc/atlas/atlas.env
+EnvironmentFile=/etc/atlas/slot-%i.env
+ExecStart=/srv/atlas/slots/%i/.venv/bin/gunicorn atlas_web.asgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=40
+Restart=on-failure
+RestartSec=3
+# Hardening: the app needs to write only its media directory.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/srv/atlas/media
+
+[Install]
+WantedBy=multi-user.target

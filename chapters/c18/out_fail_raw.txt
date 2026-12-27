@@ -1,0 +1,10 @@
+$ uv run python -m pulse.scheduler once --date 2026-01-01; echo "exit=$?"
+info    [6fe7d725] run.started run_date=2026-01-01
+error   [6fe7d725] run.failed exception=Traceback (most recent call last):
+  File "/home/claude/work/c18/src/pulse/scheduler.py", line 80, in _run_locked
+    result = run_pipeline(run_date)
+  File "/home/claude/work/c18/src/pulse/etl.py", line 94, in run_pipeline
+    raise RuntimeError(err)
+RuntimeError: ValueError('no source data for 2026-01-01')
+warning [6fe7d725] alert.unsent reason=no webhook configured
+exit=1

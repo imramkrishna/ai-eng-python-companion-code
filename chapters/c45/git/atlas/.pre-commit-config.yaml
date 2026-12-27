@@ -1,0 +1,35 @@
+# Offline-friendly hooks: every entry runs a tool already in the dev environment.
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: ruff format
+        language: system
+        types: [python]
+      - id: check-added-large-files
+        name: block files over 500 kB
+        entry: check-added-large-files --maxkb=500
+        language: system
+      - id: detect-private-key
+        name: detect private keys
+        entry: detect-private-key
+        language: system
+        types: [text]
+      - id: end-of-file-fixer
+        name: fix end of files
+        entry: end-of-file-fixer
+        language: system
+        types: [text]
+      - id: conventional-commit
+        name: conventional commit message
+        entry: python3 scripts/check_commit_msg.py
+        language: system
+        stages: [commit-msg]

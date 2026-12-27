@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Documents{% endblock %}
+
+{% block content %}
+  <h1>Your documents</h1>
+  <table class="docs">
+    <tr><th>Title</th><th>Status</th><th>Uploaded</th></tr>
+    {% for doc in document_list %}
+      <tr>
+        <td>
+          <a href="{{ doc.get_absolute_url }}">{{ doc.title|truncatechars:60 }}</a>
+        </td>
+        <td>
+          <span class="badge {{ doc.status }}">{{ doc.get_status_display }}</span>
+        </td>
+        <td>{{ doc.created_at|date:"M j, Y H:i" }}</td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="3">
+          No documents yet. <a href="{% url 'documents:upload' %}">Upload one</a>.
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  {% if recent %}
+    <aside>
+      <h2>Recently viewed</h2>
+      <ul>
+        {% for doc in recent %}
+          <li><a href="{{ doc.get_absolute_url }}">{{ doc }}</a></li>
+        {% endfor %}
+      </ul>
+    </aside>
+  {% endif %}
+{% endblock %}

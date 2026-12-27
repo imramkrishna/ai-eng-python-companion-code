@@ -1,0 +1,21 @@
+aqi           Good  Moderate  USG  Unhealthy
+season                                      
+winter           0         3   92        343
+pre-monsoon      0       332   69         50
+monsoon        106       494    0          0
+post-monsoon     0       222   53         19 
+
+chi2=1441 dof=9 p=9.02e-305 Cramer's V=0.52
+smallest expected count: 17.5
+
+classic F=451.2 p=6.44e-153
+Welch F=673.9 p=4.97e-118
+Kruskal-Wallis H=351.4 p=8.65e-75
+std ratio largest/smallest: 2.8
+
+60 tests, raw p < 0.05: 2
+      city  month     p  holm  fdr_bh
+ Kathmandu      7 0.004 0.243   0.243
+    Dharan      6 0.019 1.000   0.571
+Biratnagar      8 0.139 1.000   0.997
+significant after Holm: 0, after BH: 0

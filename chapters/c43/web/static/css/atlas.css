@@ -1,0 +1,104 @@
+/* Atlas: mobile-first. Base rules target small screens; media and container
+   queries add layout as space appears. */
+:root {
+  --bg: #ffffff;
+  --fg: #1f2937;
+  --muted: #4b5563;
+  --accent: #1d4ed8;
+  --user-bg: #eff6ff;
+  --bot-bg: #f9fafb;
+  --border: #d1d5db;
+  --radius: 0.75rem;
+  --space: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+}
+img, video { max-width: 100%; height: auto; }
+button, textarea { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: var(--space); top: var(--space); z-index: 10;
+  background: var(--bg); padding: 0.5rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center;
+  padding: 0.5rem var(--space); background: var(--accent); color: #fff; }
+.brand { font-weight: 700; }
+
+/* Small screens: one column, conversation list hidden behind the page. */
+.layout { display: grid; grid-template-columns: 1fr;
+  min-height: calc(100dvh - 2.5rem); }
+.sidebar { display: none; }
+.chat { display: flex; flex-direction: column; container-type: inline-size;
+  container-name: chat; padding: var(--space); gap: var(--space); }
+.chat-title { font-size: clamp(1.25rem, 1rem + 1.5vw, 1.75rem); margin: 0; }
+.transcript { list-style: none; margin: 0; padding: 0; flex: 1;
+  display: flex; flex-direction: column; gap: var(--space); }
+.msg { padding: 0.75rem 1rem; border-radius: var(--radius); max-width: 100%;
+  scroll-margin-bottom: 9rem; /* stay visible above the sticky composer */ }
+.msg-user { background: var(--user-bg); align-self: flex-end; }
+.msg-assistant { background: var(--bot-bg); border: 1px solid var(--border); }
+.msg-role { margin: 0 0 0.25rem; font-size: 0.85em; font-weight: 600;
+  color: var(--muted); }
+.msg-body p { margin: 0 0 0.5rem; }
+.sources { font-size: 0.9em; color: var(--muted); }
+.feedback { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.fb { border: 1px solid var(--border); background: var(--bg); border-radius: 999px;
+  padding: 0.25rem 0.75rem; min-height: 44px; }
+.abstain { color: #92400e; }
+.error { color: #b91c1c; }
+
+.composer { position: sticky; bottom: 0; background: var(--bg);
+  display: flex; flex-direction: column; gap: 0.5rem; padding-top: 0.5rem; }
+.composer textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--border);
+  border-radius: var(--radius); resize: vertical; }
+.composer-actions { display: flex; gap: 0.5rem; align-items: center; }
+.composer button { min-height: 44px; padding: 0 1.25rem; border-radius: var(--radius);
+  border: 0; background: var(--accent); color: #fff; }
+.composer #stop { background: #374151; }
+.latency { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Wide containers: user bubbles shrink, composer goes horizontal. */
+@container chat (min-width: 40rem) {
+  .msg { max-width: 75%; }
+  .composer { flex-direction: row; align-items: flex-end; }
+  .composer textarea { flex: 1; }
+}
+
+/* Tablets and up: show the conversation list beside the chat. */
+@media (min-width: 48rem) {
+  .layout { grid-template-columns: 16rem 1fr; }
+  .sidebar { display: block; border-right: 1px solid var(--border);
+    padding: var(--space); background: #f3f4f6; }
+  .sidebar h2 { font-size: 1rem; margin-top: 0; }
+  .sidebar ul { list-style: none; padding: 0; margin: 0; }
+  .sidebar a { display: block; padding: 0.5rem; border-radius: 0.5rem;
+    color: var(--fg); text-decoration: none; }
+  .sidebar a[aria-current="page"] { background: #dbeafe; font-weight: 600; }
+}
+
+@media (min-width: 80rem) {
+  .chat { max-width: 60rem; }
+}
+
+.toast { position: fixed; bottom: 1rem; left: 50%; translate: -50% 0;
+  background: #111827; color: #fff; padding: 0.75rem 1rem;
+  border-radius: var(--radius); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111827; --fg: #f3f4f6; --muted: #cbd5e1; --user-bg: #1e3a8a;
+    --bot-bg: #1f2937; --border: #374151; }
+}
+.composer textarea::placeholder { color: #6b7280; }

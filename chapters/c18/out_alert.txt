@@ -1,0 +1,9 @@
+FAIL freshness   latest=2025-03-15 age=33.0h
+ok   null_rate   5 cities ok
+FAIL recent_runs last 2: ['failed', 'failed']
+POST /services/T000/B000/XXXX
+:rotating_light: Pulse pipeline alert (run a1b2c3d4)
+- *freshness*: latest=2025-03-15 age=33.0h
+- *recent_runs*: last 2: ['failed', 'failed']
+info    [-] alert.sent channel=slack
+error   [-] alert.failed channel=slack status=500

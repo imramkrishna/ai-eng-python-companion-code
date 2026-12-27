@@ -1,0 +1,63 @@
+>>> long = hourly.melt(
+...     id_vars=["time", "city"],
+...     value_vars=["temperature_2m", "pm2_5", "pm10"],
+...     var_name="variable",
+...     value_name="value",
+... )
+>>> long.shape
+(131400, 4)
+>>> long.groupby("variable")["value"].agg(["mean", "max"]).round(1)
+                mean    max
+variable                   
+pm10            60.2  439.3
+pm2_5           33.4  255.3
+temperature_2m  22.6   38.0
+>>> hourly.pivot(index="month", columns="city", values="pm2_5")
+Traceback (most recent call last):
+  ...
+ValueError: Index contains duplicate entries, cannot reshape
+>>> monthly = hourly.pivot_table(
+...     index="month", columns="city", values="pm2_5", aggfunc="mean", margins=True
+... )
+>>> monthly.round(1).loc[[1, 2, 11, 12, "All"]]
+city   Bharatpur  Biratnagar  Dharan  Kathmandu  Pokhara   All
+month                                                         
+1          104.6       115.3    73.6       87.4     50.2  86.4
+2           92.6       102.8    67.1       79.0     45.9  77.4
+11          43.5        48.2    33.7       39.3     25.6  38.1
+12          85.4        92.9    60.8       72.6     42.3  70.8
+All         38.9        41.7    29.5       34.4     22.7  33.4
+>>> season_city = hourly.groupby(["season", "city"])["pm2_5"].mean().round(1)
+>>> season_city.head(3)
+season  city      
+winter  Bharatpur      94.1
+        Biratnagar    103.7
+        Dharan         67.0
+Name: pm2_5, dtype: float64
+>>> wide = season_city.unstack("city")
+>>> wide
+city          Bharatpur  Biratnagar  Dharan  Kathmandu  Pokhara
+season                                                         
+winter             94.1       103.7    67.0       79.7     46.1
+pre-monsoon        30.4        31.4    23.9       27.0     19.4
+monsoon            10.1        10.0     9.9        9.9      9.9
+post-monsoon       28.2        30.5    23.1       25.7     19.0
+>>> wide.stack().equals(season_city)
+True
+>>> season_city.xs("Pokhara", level="city")
+season
+winter          46.1
+pre-monsoon     19.4
+monsoon          9.9
+post-monsoon    19.0
+Name: pm2_5, dtype: float64
+>>> daily = hourly.groupby(["city", "date"])["pm2_5"].mean()
+>>> daily_cat = pm25_categories(daily).rename("category")
+>>> pd.crosstab(daily_cat.index.get_level_values("city"), daily_cat, rownames=["city"], colnames=[None])
+            Good  Moderate  USG  Unhealthy  Very Unhealthy
+city                                                      
+Bharatpur     19       203   27        116               0
+Biratnagar    25       196   23        119               1
+Dharan        23       218   37         87               0
+Kathmandu     28       200   37         97               0
+Pokhara       25       242   96          1               0

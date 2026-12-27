@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the Pulse ETL every morning
+
+[Timer]
+OnCalendar=*-*-* 06:15:00 Asia/Kathmandu
+Persistent=true
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target

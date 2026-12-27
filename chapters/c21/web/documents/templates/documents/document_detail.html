@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ document.title }}{% endblock %}
+
+{% block content %}
+  <h1>{{ document.title }}</h1>
+  <dl>
+    <dt>Status</dt><dd>{{ document.get_status_display }}</dd>
+    <dt>File</dt><dd><a href="{{ document.file.url }}">{{ document.file.name }}</a>
+      ({{ document.file.size|filesizeformat }})</dd>
+    <dt>Uploaded</dt><dd>{{ document.created_at|timesince }} ago</dd>
+  </dl>
+  <a href="{% url 'documents:list' %}">&larr; All documents</a>
+{% endblock %}

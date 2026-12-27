@@ -1,0 +1,7 @@
+[1, 2] == [1, 2], [1, 2] is [1, 2]
+a = 1000
+b = int("1000")
+a == b, a is b
+a is 1000
+sensor = None
+sensor is None

@@ -1,0 +1,7 @@
+$ uv run python -m pulse.scheduler once --date 2025-03-14
+info    [cfb07241] run.started run_date=2025-03-14
+info    [cfb07241] run.finished rows=120 duration_s=0.17
+warning [cfb07241] check.failed check=freshness detail=latest=2025-03-14 age=15188.7h
+warning [cfb07241] alert.unsent reason=no webhook configured
+$ uv run python -m pulse.scheduler once --date 2025-03-14
+info    [841014f4] run.skipped reason=already succeeded run_date=2025-03-14

@@ -1,0 +1,30 @@
+services:
+  github-mcp:            # the only process that holds a GitHub credential
+    build: .
+    command: uvicorn prtriage.mcp_app:app --host 0.0.0.0 --port 8052
+    env_file: [secrets/github-mcp.env]   # TRIAGE_GITHUB_TOKEN, MCP tokens, DB URL
+    expose: ["8052"]                     # internal network only, no published port
+    depends_on: [db]
+
+  triage-api:            # webhook receiver + approval API + LangGraph
+    build: .
+    command: uvicorn prtriage.webhook:app --host 0.0.0.0 --port 8000 --workers 1
+    env_file: [secrets/triage-api.env]   # webhook secret, MCP tokens, model key
+    environment:
+      TRIAGE_MCP_URL: http://github-mcp:8052/mcp
+    ports: ["8000:8000"]                 # behind your TLS reverse proxy
+    depends_on: [db, github-mcp]
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+    volumes: [pgdata:/var/lib/postgresql/data]
+    secrets: [pg_password]
+
+volumes:
+  pgdata:
+
+secrets:
+  pg_password:
+    file: secrets/pg_password.txt

@@ -1,0 +1,88 @@
+$ pre-commit install
+pre-commit installed at .git/hooks/pre-commit
+pre-commit installed at .git/hooks/commit-msg
+$ git add .pre-commit-config.yaml scripts/check_commit_msg.py
+$ git commit -m "added hooks"
+ruff check...............................................................Passed
+ruff format..............................................................Passed
+block files over 500 kB..................................................Passed
+detect private keys......................................................Passed
+fix end of files.........................................................Passed
+conventional commit message..............................................Failed
+- hook id: conventional-commit
+- exit code: 1
+
+commit-msg: not a conventional commit: 'added hooks'
+  expected: <type>(<scope>)!: <summary>   e.g.
+  feat(rag): add reranker stage
+
+$ git commit -m "ci: add pre-commit hooks for lint, secrets and commit messages"
+ruff check...............................................................Passed
+ruff format..............................................................Passed
+block files over 500 kB..................................................Passed
+detect private keys......................................................Passed
+fix end of files.........................................................Passed
+conventional commit message..............................................Passed
+[main 00a84dd] ci: add pre-commit hooks for lint, secrets and commit messages
+ 2 files changed, 58 insertions(+)
+ create mode 100644 .pre-commit-config.yaml
+ create mode 100644 scripts/check_commit_msg.py
+$ git add services/atlas_ai/rag/chunk.py services/atlas_ai/embeddings_cache.bin deploy_key
+$ git commit -m "feat(rag): add chunker"
+ruff check...............................................................Failed
+- hook id: ruff-check
+- files were modified by this hook
+
+Found 2 errors (2 fixed, 0 remaining).
+
+ruff format..............................................................Failed
+- hook id: ruff-format
+- files were modified by this hook
+
+1 file reformatted
+
+block files over 500 kB..................................................Failed
+- hook id: check-added-large-files
+- exit code: 1
+
+services/atlas_ai/embeddings_cache.bin (684 KB) exceeds 500 KB.
+
+detect private keys......................................................Failed
+- hook id: detect-private-key
+- exit code: 1
+
+Private key found: deploy_key
+
+fix end of files.........................................................Passed
+$ git status --short
+A  deploy_key
+A  services/atlas_ai/embeddings_cache.bin
+AM services/atlas_ai/rag/chunk.py
+$ git diff services/atlas_ai/rag/chunk.py
+diff --git a/services/atlas_ai/rag/chunk.py b/services/atlas_ai/rag/chunk.py
+index a7222b7..6f96056 100644
+--- a/services/atlas_ai/rag/chunk.py
++++ b/services/atlas_ai/rag/chunk.py
+@@ -1,3 +1,2 @@
+-import os,sys
+-def chunk(text,size = 500):
+-    return [text[i:i+size] for i in range(0,len(text),size)]
+\ No newline at end of file
++def chunk(text, size=500):
++    return [text[i : i + size] for i in range(0, len(text), size)]
+$ git rm -q --cached services/atlas_ai/embeddings_cache.bin deploy_key
+$ git add services/atlas_ai/rag/chunk.py
+$ git commit -m "feat(rag): add chunker"
+ruff check...............................................................Passed
+ruff format..............................................................Passed
+block files over 500 kB..................................................Passed
+detect private keys......................................................Passed
+fix end of files.........................................................Passed
+conventional commit message..............................................Passed
+[main 8cade95] feat(rag): add chunker
+ 1 file changed, 2 insertions(+)
+ create mode 100644 services/atlas_ai/rag/chunk.py
+$ git log --oneline -3
+8cade95 feat(rag): add chunker
+00a84dd ci: add pre-commit hooks for lint, secrets and commit messages
+637786e feat: add request timeout

@@ -1,0 +1,4 @@
+from pulse.models import Season
+Season.from_month(7), Season.from_month(7) == "monsoon", f"{Season.PRE_MONSOON}"
+Season("winter") is Season.WINTER, [season.name for season in Season]
+Season("summer")

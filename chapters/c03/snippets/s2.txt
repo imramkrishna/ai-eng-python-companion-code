@@ -1,0 +1,11 @@
+>>> sent = 0
+>>> def send_alert(city):
+...     sent += 1  # assignment makes `sent` local to the whole function
+...     return f"alert for {city}"
+...
+>>> try:
+...     send_alert("Kathmandu")
+... except UnboundLocalError as exc:
+...     print(exc)
+...
+cannot access local variable 'sent' where it is not associated with a value

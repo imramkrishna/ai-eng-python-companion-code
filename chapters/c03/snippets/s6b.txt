@@ -1,0 +1,16 @@
+>>> def city_files(cities, year=2025):
+...     for city in cities:
+...         yield f"weather_{city}_{year}.json"
+...         yield f"air_{city}_{year}.json"
+...
+>>> def all_files(regions):
+...     for cities in regions.values():
+...         yield from city_files(cities)  # delegate to a sub-generator
+...
+>>> for name in all_files({"Koshi": ["dharan"], "Gandaki": ["pokhara"]}):
+...     print(name)
+...
+weather_dharan_2025.json
+air_dharan_2025.json
+weather_pokhara_2025.json
+air_pokhara_2025.json

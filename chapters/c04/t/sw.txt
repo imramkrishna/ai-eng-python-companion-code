@@ -1,0 +1,5 @@
+from stopwatch import Stopwatch
+with Stopwatch("legacy row") as sw:
+    temperature = float("ERR")
+
+sw.elapsed is not None

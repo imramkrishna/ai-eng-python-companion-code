@@ -1,0 +1,9 @@
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "atlas_web.settings"
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint.isort]
+known-first-party = ["accounts", "api", "atlas_web", "chat", "documents"]

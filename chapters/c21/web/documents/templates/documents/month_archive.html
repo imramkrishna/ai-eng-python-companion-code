@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Uploaded in {{ year }}-{{ month|stringformat:"02d" }}</h1>
+  <ul>
+    {% for doc in documents %}
+      <li><a href="{{ doc.get_absolute_url }}">{{ doc }}</a></li>
+    {% endfor %}
+  </ul>
+{% endblock %}

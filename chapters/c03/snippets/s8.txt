@@ -1,0 +1,16 @@
+>>> from itertools import islice
+>>> from pathlib import Path
+>>> from pulse.stream import outages, parse, present, read_rows
+>>> path = Path("data/pulse_hourly_2025.csv")
+>>> rows = read_rows(path)  # a generator: the file is not even open yet
+>>> next(rows)["pm2_5"]
+'83.8'
+>>> for sample in islice(parse(rows), 2):  # carries on from row 2
+...     print(sample)
+...
+Sample(city='Kathmandu', time=datetime.datetime(2025, 1, 1, 1, 0), pm25=120.4)
+Sample(city='Kathmandu', time=datetime.datetime(2025, 1, 1, 2, 0), pm25=78.1)
+>>> kathmandu = (s for s in present(parse(read_rows(path))) if s.city == "Kathmandu")
+>>> gaps = list(outages(kathmandu))
+>>> len(gaps), sum(hours for _, hours in gaps), max(gaps, key=lambda g: g[1])
+(6, 185, (datetime.datetime(2025, 7, 15, 8, 0), 54))

@@ -1,0 +1,6 @@
+2026-12-07T20:41:47+05:45 start pid=5004 args=--date 2025-03-15
+2026-12-07T20:41:47+05:45 start pid=5014 args=--date 2025-03-15
+info    [cd5bc34a] run.started run_date=2025-03-15
+info    [cd5bc34a] run.finished rows=120 duration_s=0.06
+warning [cd5bc34a] check.failed check=freshness detail=latest=2025-03-15 age=15164.7h
+warning [cd5bc34a] alert.unsent reason=no webhook configured

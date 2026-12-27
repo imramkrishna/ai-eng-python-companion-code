@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; }
+    td { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <h1>{{ title }}</h1>
+  <ul>
+    {% for key, value in overview.items() %}
+    <li><strong>{{ key | replace("_", " ") }}</strong>: {{ value }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Top findings</h2>
+  <ol class="findings">
+    {% for finding in findings %}<li>{{ finding.text }}</li>{% endfor %}
+  </ol>
+
+  {% for name, table in tables.items() %}
+  <h2>{{ name | capitalize }}</h2>
+  {{ table }}
+  {% endfor %}
+
+  {% for name, file in figures.items() %}
+  <figure><img src="{{ file }}" alt="{{ name }}" width="640"></figure>
+  {% endfor %}
+</body>
+</html>

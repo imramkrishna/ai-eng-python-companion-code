@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Search{% endblock %}
+
+{% block content %}
+  <h1>Search documents</h1>
+  <form method="get">
+    {{ form.as_div }}
+    <button type="submit">Search</button>
+  </form>
+  {% if form.is_bound %}
+    <p>{{ results|length }} result{{ results|length|pluralize }}</p>
+    <ul>
+      {% for doc in results %}
+        <li><a href="{{ doc.get_absolute_url }}">{{ doc }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}

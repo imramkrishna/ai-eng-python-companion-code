@@ -1,0 +1,4 @@
+15 6 * * *         -> Mon 07 Dec 06:15, Tue 08 Dec 06:15, Wed 09 Dec 06:15
+*/15 * * * 1-5     -> Tue 08 Dec 00:00, Tue 08 Dec 00:15, Tue 08 Dec 00:30
+*/15 * * * mon-fri -> Mon 07 Dec 00:00, Mon 07 Dec 00:15, Mon 07 Dec 00:30
+0 2 1 * *          -> Fri 01 Jan 02:00, Mon 01 Feb 02:00, Mon 01 Mar 02:00

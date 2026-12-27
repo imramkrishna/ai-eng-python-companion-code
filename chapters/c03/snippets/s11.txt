@@ -1,0 +1,19 @@
+>>> from pathlib import Path
+>>> from atomic import atomic_write
+>>> report = Path("daily_report.csv")
+>>> with atomic_write(report) as f:
+...     _ = f.write("city,pm25_mean\nKathmandu,34.4\n")
+...
+>>> report.read_text().splitlines()
+['city,pm25_mean', 'Kathmandu,34.4']
+>>> with atomic_write(report) as f:
+...     _ = f.write("city,pm25_mean\n")
+...     raise RuntimeError("upstream data missing")
+...
+Traceback (most recent call last):
+  ...
+RuntimeError: upstream data missing
+>>> report.read_text().splitlines()  # the old report survived intact
+['city,pm25_mean', 'Kathmandu,34.4']
+>>> sorted(p.name for p in Path().glob(".daily_report.csv.*"))  # no temp litter
+[]

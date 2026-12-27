@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<ul>{% for d in documents %}<li><a href="{{ d.get_absolute_url }}">{{ d.title }}</a> ({{ d.get_status_display }})</li>{% empty %}<li>No documents yet.</li>{% endfor %}</ul>{% endblock %}

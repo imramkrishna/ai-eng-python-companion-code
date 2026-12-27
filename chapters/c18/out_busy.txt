@@ -1,0 +1,3 @@
+$ uv run python -m pulse.scheduler once --date 2025-03-16; echo "exit=$?"
+warning [4ca181f9] run.busy reason=another host holds the lock
+exit=75

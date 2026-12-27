@@ -1,0 +1,6 @@
+>>> scalers = [lambda x: x * factor for factor in (1, 10, 100)]
+>>> [scale(2) for scale in scalers]
+[200, 200, 200]
+>>> scalers = [lambda x, factor=factor: x * factor for factor in (1, 10, 100)]
+>>> [scale(2) for scale in scalers]
+[2, 20, 200]

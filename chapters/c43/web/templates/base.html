@@ -1,0 +1,27 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Atlas{% endblock %}</title>
+  <link rel="manifest" href="{% url 'manifest' %}">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="icon" href="{% static 'icons/atlas-192.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'icons/atlas-192.png' %}">
+  <link rel="stylesheet" href="{% static 'css/atlas.css' %}">
+  <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'js/register-sw.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to conversation</a>
+  <header class="topbar">
+    <span class="brand">Atlas</span>
+    <span id="net-status" class="net-status" role="status"></span>
+  </header>
+  {% block body %}{% endblock %}
+  <div id="update-toast" class="toast" role="status" hidden>
+    A new version of Atlas is ready.
+    <button type="button" id="update-reload">Reload</button>
+  </div>
+</body>
+</html>

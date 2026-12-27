@@ -1,0 +1,18 @@
+  rankdir=TB;
+  users [label="Users\nweb · mobile · chat", @human];
+  backend [label="Product backend\nauth · APIs · jobs", @tool];
+  agents [label="Agents and workflows\ntools · state · guardrails", @tool];
+  models [label="Model APIs\nLLMs · embeddings", @llm];
+  retrieval [label="Retrieval\nsearch · vectors", @data];
+  data [label="Data layer\npipelines · warehouse", @data];
+  evals [label="Evaluation\ngolden sets · metrics", @infra];
+  ops [label="Operations\nlogs · cost · deploy", @infra];
+  users -> backend -> agents;
+  agents -> models;
+  agents -> retrieval -> data;
+  backend -> data;
+  ops -> backend [style=dashed, arrowhead=none];
+  evals -> agents [style=dashed, arrowhead=none];
+  ops -> evals [style=invis];
+  {rank=same; backend; ops}
+  {rank=same; agents; evals}

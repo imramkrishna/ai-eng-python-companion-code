@@ -1,0 +1,19 @@
+             pm2_5  temperature
+pm2_5        958.4       -121.6
+temperature -121.6         32.9 
+
+             pm2_5  temperature  humidity  wind  rain_mm
+pm2_5         1.00        -0.68     -0.81 -0.00    -0.51
+temperature  -0.68         1.00      0.86 -0.13     0.60
+humidity     -0.81         0.86      1.00 -0.20     0.75
+wind         -0.00        -0.13     -0.20  1.00    -0.22
+rain_mm      -0.51         0.60      0.75 -0.22     1.00 
+
+             pearson  spearman  kendall
+temperature    -0.68     -0.81    -0.59
+humidity       -0.81     -0.96    -0.81
+wind           -0.00      0.13     0.08
+rain_mm        -0.51     -0.84    -0.64 
+
+temperature vs PM2.5: r=-0.684, 95% CI [-0.708, -0.659]
+Kathmandu, January only: r=0.073, p=0.70

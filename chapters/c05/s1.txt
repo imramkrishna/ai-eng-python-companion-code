@@ -1,0 +1,17 @@
+>>> def parse_pm25(raw: str) -> float | None:
+...     try:
+...         value = float(raw)
+...     except ValueError:
+...         print(f"  except: {raw!r} is not a number")
+...         return None
+...     else:
+...         print(f"  else:   parsed {value}")
+...         return value
+...     finally:
+...         print("  finally: always runs")
+...
+>>> parse_pm25("48.2")
+>>> parse_pm25("ERR")
+>>> ValueError.__mro__
+>>> issubclass(KeyboardInterrupt, Exception)
+>>> int("12.5")

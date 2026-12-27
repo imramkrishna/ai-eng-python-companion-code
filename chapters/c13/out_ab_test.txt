@@ -1,0 +1,4 @@
+accuracy B=85.2% A=78.0%
+z=2.65 p=0.0081  difference 95% CI [+1.9%, +12.6%]
+Cohen's h=0.126, questions needed per variant: 983
+McNemar (paired): discordant 51 vs 22, p=0.0009

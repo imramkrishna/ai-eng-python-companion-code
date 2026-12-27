@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title }}</title>
+  <meta name="author" content="Pulse Labs data team">
+  <style>{{ css | safe }}</style>
+</head>
+<body>
+<h1>{{ title }}</h1>
+<p class="meta">Generated {{ data.generated_at.strftime("%d %b %Y %H:%M") }} NPT
+  · {{ data.daily | length }} city-days · data {{ data.fingerprint[:12] }}</p>
+
+<section class="cards">
+{% for c in cities %}
+  {% set band = c.pm25_mean | aqi %}
+  <div class="card" style="border-top-color: {{ colors[band][0] }}">
+    <p>{{ c.city }}</p>
+    <p class="big">{{ c.pm25_mean | num }}</p>
+    <p class="meta">{{ band }}<br>{{ c.change_pct | num(0) }}% vs last month</p>
+  </div>
+{% endfor %}
+</section>
+
+<h2>Highlights</h2>
+<ul>
+{% for line in data.highlights %}
+  <li>{{ line }}</li>
+{% endfor %}
+</ul>
+
+<figure>
+  <img src="{{ chart }}" alt="Daily mean PM2.5 by city">
+  <figcaption>Daily mean PM2.5 (µg/m³) over US EPA AQI bands.</figcaption>
+</figure>
+
+<h2>City summary</h2>
+<table>
+  <thead><tr><th>City</th><th>Mean PM2.5</th><th>Worst day</th>
+    <th>Unhealthy days</th><th>Rain mm</th><th>Coverage</th></tr></thead>
+  <tbody>
+  {% for c in cities %}
+    <tr><td>{{ c.city }}</td><td>{{ c.pm25_mean | num }}</td>
+      <td>{{ c.worst_day | num }} ({{ c.worst_date.strftime("%d %b") }})</td>
+      <td>{{ c.unhealthy_days }}</td><td>{{ c.rain_mm | num }}</td>
+      <td class="{{ 'warn' if c.coverage_pct < 95 }}">
+        {{ c.coverage_pct | num(0) }}%</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<footer>Source: Pulse warehouse (Open-Meteo models). Categories apply US EPA 2024
+  PM2.5 breakpoints to daily means. Coverage = share of hours with a reading.</footer>
+</body>
+</html>

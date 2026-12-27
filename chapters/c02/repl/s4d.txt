@@ -1,0 +1,8 @@
+import sys
+sizes = []
+items = []
+for n in range(12):
+    sizes.append(sys.getsizeof(items))
+    items.append(n)
+
+sizes

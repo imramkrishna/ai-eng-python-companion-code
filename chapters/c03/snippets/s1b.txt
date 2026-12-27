@@ -1,0 +1,19 @@
+>>> from s1_params import air_quality_params
+>>> from pprint import pp
+>>> pp(air_quality_params(27.72, 85.32, "2025-01-01", fields=("pm2_5",)))
+{'latitude': 27.72,
+ 'longitude': 85.32,
+ 'start_date': '2025-01-01',
+ 'end_date': '2025-01-01',
+ 'hourly': 'pm2_5',
+ 'timezone': 'Asia/Kathmandu'}
+>>> air_quality_params(27.72, 85.32, "2025-01-01", "2025-01-31", ("pm2_5",))
+Traceback (most recent call last):
+  ...
+TypeError: air_quality_params() takes from 3 to 4 positional arguments but 5 were given
+>>> air_quality_params(lat=27.72, lon=85.32, start="2025-01-01")
+Traceback (most recent call last):
+  ...
+TypeError: air_quality_params() missing 2 required positional arguments: 'lat' and 'lon'
+>>> air_quality_params(27.72, 85.32, start="2025-01-01", models="cams_global")["models"]
+'cams_global'

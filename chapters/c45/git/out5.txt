@@ -1,0 +1,92 @@
+$ git status --short
+ M services/atlas_ai/stream.py
+?? services/atlas_ai/limits.py
+$ git stash push -u -m "wip: token limits"
+Saved working directory and index state On main: wip: token limits
+$ git status --short
+$ git stash list
+stash@{0}: On main: wip: token limits
+$ git switch -q -c hotfix/top-k
+$ git commit -q -am "fix(rag): raise top_k to 8 for long questions"
+$ git switch -q main && git merge -q --ff-only hotfix/top-k
+$ git stash pop
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   services/atlas_ai/stream.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	services/atlas_ai/limits.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (b7b04e09fc1fe564c30653c159d2bd9c2afd04fa)
+$ git status --short
+ M services/atlas_ai/stream.py
+?? services/atlas_ai/limits.py
+$ git stash push -q -u -m "wip: token limits"
+$ git stash show -p --include-untracked stash@{0} | head -12
+diff --git a/services/atlas_ai/limits.py b/services/atlas_ai/limits.py
+new file mode 100644
+index 0000000..f3d4377
+--- /dev/null
++++ b/services/atlas_ai/limits.py
+@@ -0,0 +1 @@
++draft
+diff --git a/services/atlas_ai/stream.py b/services/atlas_ai/stream.py
+index 5702f61..44e5ade 100644
+--- a/services/atlas_ai/stream.py
++++ b/services/atlas_ai/stream.py
+@@ -2,3 +2,4 @@
+$ git stash drop
+Dropped refs/stash@{0} (7682548e21d840941ded3b02c143882d8975a592)
+$ git tag -a v0.1.0 -m "Atlas 0.1.0: hybrid RAG with SSE answers"
+$ git tag -l "v*"
+v0.1.0
+$ git show v0.1.0 --no-patch
+tag v0.1.0
+Tagger: Asha Gurung <asha@pulselabs.example>
+Date:   Fri Mar 14 13:36:40 2025 +0545
+
+Atlas 0.1.0: hybrid RAG with SSE answers
+
+commit 46e87e5158aaf05a6bda504796609a8f1e4ef3f3
+Author: Asha Gurung <asha@pulselabs.example>
+Date:   Fri Mar 14 13:21:40 2025 +0545
+
+    fix(rag): raise top_k to 8 for long questions
+$ git describe --tags
+v0.1.0
+$ git describe --tags
+v0.1.0-1-g637786e
+$ git log --oneline -3
+637786e feat: add request timeout
+46e87e5 fix(rag): raise top_k to 8 for long questions
+ef3523c feat(api): send SSE heartbeats
+$ git reset --hard HEAD~2
+HEAD is now at ef3523c feat(api): send SSE heartbeats
+$ git log --oneline -2
+ef3523c feat(api): send SSE heartbeats
+a426e7f feat(api): stream answers over SSE
+$ git reflog -5
+ef3523c HEAD@{0}: reset: moving to HEAD~2
+637786e HEAD@{1}: commit: feat: add request timeout
+46e87e5 HEAD@{2}: reset: moving to HEAD
+46e87e5 HEAD@{3}: merge hotfix/top-k: Fast-forward
+ef3523c HEAD@{4}: checkout: moving from hotfix/top-k to main
+$ git reset --hard HEAD@{1}
+HEAD is now at 637786e feat: add request timeout
+$ git log --oneline -3
+637786e feat: add request timeout
+46e87e5 fix(rag): raise top_k to 8 for long questions
+ef3523c feat(api): send SSE heartbeats
+$ git branch -D hotfix/top-k
+Deleted branch hotfix/top-k (was 46e87e5).
+$ git reflog show --format="%h %gd %gs" -3 | cat
+637786e HEAD@{0} reset: moving to HEAD@{1}
+ef3523c HEAD@{1} reset: moving to HEAD~2
+637786e HEAD@{2} commit: feat: add request timeout
+$ git branch hotfix/top-k 46e87e5
+$ git branch --list "hotfix/*" -v
+  hotfix/top-k 46e87e5 fix(rag): raise top_k to 8 for long questions

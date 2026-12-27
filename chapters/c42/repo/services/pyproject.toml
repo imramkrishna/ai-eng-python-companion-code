@@ -1,0 +1,11 @@
+[project]
+name = "atlas-ai"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["fastapi>=0.115", "uvicorn[standard]>=0.34", "pydantic-settings>=2.6"]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+
+[tool.uv]
+package = false

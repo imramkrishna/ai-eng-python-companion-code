@@ -1,0 +1,17 @@
+# Local development only: loaded automatically by `docker compose up`,
+# skipped when you pass -f compose.yaml explicitly (as servers and CI do).
+services:
+  web:
+    command: python manage.py runserver 0.0.0.0:8000
+    environment:
+      DJANGO_DEBUG: "1"
+    volumes:
+      - ./web:/app/web  # edit on the host, Django reloads in the container
+    ports: ["8000:8000"]
+  ai:
+    command: ["uvicorn", "atlas_ai.app:app", "--host", "0.0.0.0", "--port", "8001",
+              "--reload"]
+    volumes:
+      - ./services/atlas_ai:/app/atlas_ai
+  postgres:
+    ports: ["5433:5432"]  # reach the container database from host tools

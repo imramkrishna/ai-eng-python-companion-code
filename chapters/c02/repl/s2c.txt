@@ -1,0 +1,8 @@
+label = "pulse"
+before = id(label)
+label += "-v2"
+id(label) == before
+values = [1, 2]
+before = id(values)
+values += [3]
+id(values) == before

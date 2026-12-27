@@ -1,0 +1,19 @@
+>>> df["city"].dtype
+<StringDtype(na_value=nan)>
+>>> df["city"].memory_usage(deep=True), df["city"].astype(object).memory_usage(deep=True)
+(709692, 2505492)
+>>> cities = pd.Series(["Dharan", None, "pokhara "])
+>>> cities
+0      Dharan
+1         NaN
+2    pokhara 
+dtype: str
+>>> cities.str.strip().str.title()
+0     Dharan
+1        NaN
+2    Pokhara
+dtype: str
+>>> cities.iloc[1] = 42
+Traceback (most recent call last):
+  ...
+TypeError: Invalid value '42' for dtype 'str'. Value should be a string or missing value, got 'int' instead.

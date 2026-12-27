@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}{{ conversation.title }} · Atlas{% endblock %}
+{% block body %}
+<div class="layout">
+  <nav class="sidebar" aria-label="Conversations">
+    <h2>Conversations</h2>
+    <ul>
+      {% for c in conversations %}
+      <li>
+        <a href="{% url 'chat:detail' c.pk %}"
+          {% if c.pk == conversation.pk %}aria-current="page"{% endif %}>
+          {{ c.title }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <main id="main" class="chat" tabindex="-1">
+    <h1 class="chat-title">{{ conversation.title }}</h1>
+    <ol id="transcript" class="transcript" aria-label="Messages">
+      {% for m in conversation.messages.all %}
+        {% include "chat/_message.html" with message=m %}
+      {% endfor %}
+    </ol>
+    <div id="live-status" class="visually-hidden" aria-live="polite"></div>
+    <form id="ask-form" class="composer"
+          action="{% url 'chat:stream' conversation.pk %}" method="post">
+      {% csrf_token %}
+      <label for="question" class="visually-hidden">Ask Atlas</label>
+      <textarea id="question" name="question" rows="2" required
+        placeholder="Ask about Pulse Labs docs or data"></textarea>
+      <div class="composer-actions">
+        <button type="submit" id="send">Send</button>
+        <button type="button" id="stop" hidden>Stop</button>
+        <span id="latency" class="latency" aria-hidden="true"></span>
+      </div>
+    </form>
+  </main>
+</div>
+<script src="{% static 'js/chat.js' %}" defer></script>
+{% endblock %}

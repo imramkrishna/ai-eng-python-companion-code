@@ -1,0 +1,1 @@
+Found 47 known vulnerabilities in 2 packages

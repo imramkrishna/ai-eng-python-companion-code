@@ -1,0 +1,19 @@
+>>> from collections import ChainMap
+>>> defaults = {"timezone": "Asia/Kathmandu", "retries": 3, "log_level": "INFO"}
+>>> env = {"log_level": "DEBUG"}
+>>> cli = {"retries": 5}
+>>> settings = ChainMap(cli, env, defaults)  # first match wins
+>>> settings["retries"], settings["log_level"], settings["timezone"]
+(5, 'DEBUG', 'Asia/Kathmandu')
+>>> settings["timezone"] = "UTC"  # writes go to the first mapping only
+>>> cli, defaults["timezone"]
+({'retries': 5, 'timezone': 'UTC'}, 'Asia/Kathmandu')
+>>> from collections import OrderedDict
+>>> {"a": 1, "b": 2} == {"b": 2, "a": 1}
+True
+>>> OrderedDict(a=1, b=2) == OrderedDict(b=2, a=1)
+False
+>>> recent = OrderedDict.fromkeys(["Kathmandu", "Pokhara", "Dharan"])
+>>> recent.move_to_end("Kathmandu")  # mark as most recently used
+>>> recent.popitem(last=False)  # evict the least recently used
+('Pokhara', None)

@@ -1,0 +1,20 @@
+--- 1. overlap protection
+t+2.0s slow     skipped (max_instances) (due 0.0s ago)
+t+3.0s slow     skipped (max_instances) (due 0.0s ago)
+t+3.5s slow     executed (due 2.5s ago)
+--- 2. a Postgres job store survives a 5-second outage
+t+1.0s coalesce executed (due 0.0s ago)
+t+1.0s catchup  executed (due 0.0s ago)
+t+1.0s strict   executed (due 0.0s ago)
+    restarting
+t+6.3s coalesce executed (due 0.3s ago)
+t+6.4s catchup  executed (due 4.4s ago)
+t+6.4s catchup  executed (due 3.4s ago)
+t+6.4s catchup  executed (due 2.4s ago)
+t+6.4s catchup  executed (due 1.4s ago)
+t+6.4s catchup  executed (due 0.4s ago)
+t+6.4s strict   missed (due 4.4s ago)
+t+6.4s strict   missed (due 3.4s ago)
+t+6.4s strict   missed (due 2.4s ago)
+t+6.4s strict   executed (due 1.4s ago)
+t+6.4s strict   executed (due 0.4s ago)

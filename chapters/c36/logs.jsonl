@@ -1,0 +1,2 @@
+{"chunks": 2, "event": "retrieved", "service": "atlas-ai", "request_id": "c2d9cf628047", "owner_id": 7, "level": "info", "timestamp": "2026-12-08T15:51:24.805656Z", "trace_id": "b5041992d8103d20965fae16e106a41f", "span_id": "867eec69bd3b1bdb"}
+{"model": "gpt-5.4-mini", "tokens_in": 1830, "tokens_out": 96, "cost_usd": "0.000650", "event": "llm_call", "service": "atlas-ai", "request_id": "c2d9cf628047", "owner_id": 7, "level": "info", "timestamp": "2026-12-08T15:51:25.714732Z", "trace_id": "b5041992d8103d20965fae16e106a41f", "span_id": "b099efbc48982402"}

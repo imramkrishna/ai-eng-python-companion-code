@@ -1,0 +1,7 @@
+<form id="upload-form" hx-post="{% url 'documents:upload' %}"
+      hx-encoding="multipart/form-data"
+      hx-target="#document-rows" hx-swap="afterbegin"
+      hx-on::after-request="if (event.detail.successful) this.reset()">
+  {{ form.as_p }}
+  <button type="submit">Upload</button>
+</form>

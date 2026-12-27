@@ -1,0 +1,6 @@
+t+ 2.0s heartbeat
+t+ 3.0s refresh #1, sleeping 1.5s
+t+ 4.5s heartbeat
+t+ 6.5s heartbeat
+t+ 7.5s refresh failed: ConnectionError('upstream timed out'); loop keeps going
+t+ 8.5s heartbeat

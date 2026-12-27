@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Atlas{% endblock %} · Pulse Labs</title>
+  <link rel="stylesheet" href="{% static 'css/atlas.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a href="{% url 'home' %}" class="brand">Atlas</a>
+    <nav>
+      <a href="{% url 'documents:list' %}">Documents</a>
+      <a href="{% url 'documents:upload' %}">Upload</a>
+      <a href="{% url 'documents:search' %}">Search</a>
+    </nav>
+    {% if user.is_authenticated %}
+      <span class="who">{{ user.username }}</span>
+    {% endif %}
+  </header>
+
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

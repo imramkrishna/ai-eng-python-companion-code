@@ -1,0 +1,10 @@
+<article class="msg {{ message.role }}" id="message-{{ message.pk }}">
+  <div class="body">{{ message.content|linebreaksbr }}</div>
+  {% if message.citations %}
+    <ol class="citations">
+      {% for c in message.citations %}
+        <li>[{{ c.n }}] {{ c.source }} &rsaquo; {{ c.section }}</li>
+      {% endfor %}
+    </ol>
+  {% endif %}
+</article>

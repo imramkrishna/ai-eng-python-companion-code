@@ -1,0 +1,72 @@
+>>> stations = pd.read_excel("data/raw/stations.xlsx", sheet_name="stations")
+>>> stations[["city", "province", "district", "elevation_m"]]
+         city province   district  elevation_m
+0   Kathmandu  Bagmati  Kathmandu         1400
+1     Pokhara  Gandaki      Kaski          822
+2  Biratnagar    Koshi     Morang           72
+3   Bharatpur  Bagmati    Chitwan          208
+4      Dharan    Koshi    Sunsari          349
+>>> enriched = hourly.merge(
+...     stations[["city", "province", "elevation_m"]],
+...     on="city",
+...     how="left",
+...     validate="many_to_one",
+...     indicator=True,
+... )
+>>> enriched.shape, enriched["_merge"].value_counts().to_dict()
+((43800, 15), {'both': 43800, 'left_only': 0, 'right_only': 0})
+>>> dup = pd.concat([stations, stations.tail(1)])
+>>> hourly.merge(dup, on="city", validate="many_to_one")
+Traceback (most recent call last):
+  ...
+pandas.errors.MergeError: Merge keys are not unique in right dataset; not a many-to-one merge
+
+Duplicates in right:
+   city
+Dharan ...
+>>> hourly.merge(dup, on="city").shape
+(52560, 17)
+>>> partial = stations[stations["city"] != "Dharan"]
+>>> extra = pd.DataFrame({"city": ["Janakpur"], "province": ["Madhesh"]})
+>>> lookup = pd.concat([partial, extra], ignore_index=True)
+>>> for how in ["inner", "left", "right", "outer"]:
+...     m = hourly.merge(lookup, on="city", how=how, indicator=True)
+...     print(f"{how:>5}: {len(m):>6} rows", m["_merge"].value_counts().to_dict())
+...
+inner:  35040 rows {'both': 35040, 'left_only': 0, 'right_only': 0}
+ left:  43800 rows {'both': 35040, 'left_only': 8760, 'right_only': 0}
+right:  35041 rows {'both': 35040, 'right_only': 1, 'left_only': 0}
+outer:  43801 rows {'both': 35040, 'left_only': 8760, 'right_only': 1}
+>>> (
+...     enriched.query("season == 'winter'")
+...     .groupby("province")
+...     .agg(pm25_mean=("pm2_5", "mean"), cities=("city", "nunique"))
+...     .sort_values("pm25_mean", ascending=False)
+...     .round(1)
+... )
+          pm25_mean  cities
+province                   
+Bagmati        86.8       2
+Koshi          85.5       2
+Gandaki        46.1       1
+>>> meta = stations.set_index("city")[["province", "elevation_m"]]
+>>> daily = hourly.groupby(["city", "date"], as_index=False)["pm2_5"].mean()
+>>> daily.join(meta, on="city").head(3)
+        city       date       pm2_5 province  elevation_m
+0  Bharatpur 2025-01-01   99.416667  Bagmati          208
+1  Bharatpur 2025-01-02  104.008333  Bagmati          208
+2  Bharatpur 2025-01-03  104.620833  Bagmati          208
+>>> parts = {c: g for c, g in hourly.groupby("city")}
+>>> stacked = pd.concat(parts, names=["source", "row"])
+>>> stacked.index[:2].tolist()
+[('Bharatpur', 26280), ('Bharatpur', 26281)]
+>>> side = pd.concat(
+...     [g.set_index("time")["pm2_5"].rename(c) for c, g in hourly.groupby("city")],
+...     axis=1,
+... )
+>>> side.loc["2025-01-07 06:00":"2025-01-07 08:00"]
+                     Bharatpur  Biratnagar  Dharan  Kathmandu  Pokhara
+time                                                                  
+2025-01-07 06:00:00       91.1       148.1    60.9       90.2     36.9
+2025-01-07 07:00:00       97.5       255.3    76.4       96.7     56.1
+2025-01-07 08:00:00      111.5       123.3    73.9      130.5     55.2

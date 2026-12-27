@@ -1,0 +1,13 @@
+import json
+from pathlib import Path
+from station import Station
+path = Path("data/raw/openmeteo/weather_pokhara_2025.json")
+pkr = Station.from_openmeteo("Pokhara", json.loads(path.read_text()))
+ktm = Station("Kathmandu", 27.7172, 85.324, 1400)
+pkr.describe(), round(ktm.distance_to(pkr), 1)
+ktm.distance_to(pkr) == Station.distance_to(ktm, pkr)
+ktm.distance_to
+vars(pkr)
+ktm
+pkr.country = "Nepal (Gandaki)"
+pkr.country, ktm.country, Station.country

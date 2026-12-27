@@ -1,0 +1,9 @@
+[Unit]
+Description=Run the Pulse ETL every day at 06:15
+
+[Timer]
+OnCalendar=*-*-* 06:15:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

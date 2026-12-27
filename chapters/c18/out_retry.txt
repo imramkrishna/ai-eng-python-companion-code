@@ -1,0 +1,17 @@
+--- run 1: one flaky city, one broken city
+info    [deb35ae4] fetch.ok city=kathmandu rows=24
+warning [deb35ae4] fetch.retry city=pokhara attempt=1 sleep=0.22 error=ConnectError
+warning [deb35ae4] fetch.retry city=pokhara attempt=2 sleep=0.59 error=ConnectError
+info    [deb35ae4] fetch.ok city=pokhara rows=24
+error   [deb35ae4] fetch.failed city=biratnagar error=KeyError('pm2_5')
+info    [deb35ae4] fetch.ok city=bharatpur rows=24
+info    [deb35ae4] fetch.ok city=dharan rows=24
+loaded: ['kathmandu', 'pokhara', 'bharatpur', 'dharan']
+failed: {'biratnagar': "KeyError('pm2_5')"}
+--- run 2: the API is down for everyone
+warning [deb35ae4] fetch.retry city=kathmandu attempt=1 sleep=0.14 error=ConnectError
+error   [deb35ae4] fetch.failed city=kathmandu error=ConnectError('connection reset')
+warning [deb35ae4] fetch.retry city=pokhara attempt=1 sleep=0.17 error=ConnectError
+error   [deb35ae4] circuit.opened failures=2
+error   [deb35ae4] fetch.failed city=pokhara error=ConnectError('connection reset')
+calls: {'kathmandu': 2, 'pokhara': 2}

@@ -1,0 +1,25 @@
+# /etc/systemd/system/atlas-worker.service
+[Unit]
+Description=Atlas Celery worker
+After=network-online.target redis-server.service
+Wants=network-online.target
+
+[Service]
+User=atlas
+Group=atlas
+WorkingDirectory=/srv/atlas/current/web
+EnvironmentFile=/etc/atlas/atlas.env
+ExecStart=/srv/atlas/current/.venv/bin/celery -A atlas_web worker \
+    --loglevel=INFO --concurrency=4
+# SIGTERM = warm shutdown: finish running tasks, take no new ones.
+KillSignal=SIGTERM
+TimeoutStopSec=120
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/srv/atlas/media
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+>>> from s1_params import air_quality_params
+>>> kathmandu = (27.7172, 85.324)
+>>> options = {"fields": ("pm2_5",), "timezone": "UTC"}
+>>> params = air_quality_params(*kathmandu, "2025-03-01", **options)
+>>> params["latitude"], params["hourly"], params["timezone"]
+(27.7172, 'pm2_5', 'UTC')
+>>> params = air_quality_params(*kathmandu, "2025-03-01", domains="cams_global")
+>>> params["domains"]
+'cams_global'

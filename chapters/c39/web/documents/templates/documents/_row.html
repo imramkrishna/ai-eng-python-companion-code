@@ -1,0 +1,7 @@
+<tr id="doc-{{ doc.pk }}"{% if oob %} hx-swap-oob="true"{% endif %}
+    {% if not doc.is_settled %}hx-get="{% url 'documents:row' doc.pk %}"
+    hx-trigger="every 10s" hx-swap="outerHTML"{% endif %}>
+  <td>{{ doc.title }}</td>
+  <td class="status {{ doc.status }}">{{ doc.get_status_display }}</td>
+  <td>{{ doc.chunk_count|default:"–" }}</td>
+</tr>

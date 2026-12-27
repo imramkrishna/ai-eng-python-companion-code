@@ -1,0 +1,54 @@
+$ git remote add origin ../origin.git
+$ git push -u origin main --tags
+To ../origin.git
+ * [new branch]      main -> main
+ * [new tag]         v0.1.0 -> v0.1.0
+branch 'main' set up to track 'origin/main'.
+$ git switch -c feat/reranker
+Switched to a new branch 'feat/reranker'
+$ git push -u origin feat/reranker
+To ../origin.git
+ * [new branch]      feat/reranker -> feat/reranker
+branch 'feat/reranker' set up to track 'origin/feat/reranker'.
+$ git push
+To ../origin.git
+ ! [rejected]        feat/reranker -> feat/reranker (fetch first)
+error: failed to push some refs to '../origin.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+$ git pull --rebase
+From ../origin
+   9992429..537ad79  feat/reranker -> origin/feat/reranker
+Rebasing (1/1)
+
+Successfully rebased and updated refs/heads/feat/reranker.
+$ git log --oneline --graph -4
+* 2dd1ee8 test(rag): cover reranker settings
+* 537ad79 fix(rag): rerank top five
+* 9992429 feat(rag): add reranker stage
+* 8cade95 feat(rag): add chunker
+$ git push
+To ../origin.git
+   537ad79..2dd1ee8  feat/reranker -> feat/reranker
+$ git commit -q -a --amend --no-edit > /dev/null 2>&1
+$ git log --oneline -3
+3d7f94e test(rag): cover reranker settings
+537ad79 fix(rag): rerank top five
+9992429 feat(rag): add reranker stage
+$ git push --force-with-lease
+To ../origin.git
+ + 2dd1ee8...3d7f94e feat/reranker -> feat/reranker (forced update)
+$ git push --force-with-lease
+To ../origin.git
+ ! [rejected]        feat/reranker -> feat/reranker (stale info)
+error: failed to push some refs to '../origin.git'
+$ git push --force
+To ../origin.git
+ + 0f87604...d4d5751 feat/reranker -> feat/reranker (forced update)
+$ git log --oneline -3 origin/feat/reranker
+d4d5751 test(rag): cover reranker top-n bounds
+537ad79 fix(rag): rerank top five
+9992429 feat(rag): add reranker stage

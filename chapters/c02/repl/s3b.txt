@@ -1,0 +1,13 @@
+from decimal import Decimal, ROUND_HALF_UP
+total = 0.0
+for _ in range(10):
+    total += 0.10
+
+total
+sum([0.10] * 10)
+Decimal("0.10") * 10
+Decimal(0.1)
+price_per_mtok = Decimal("0.15")
+cost = price_per_mtok * 1_234_567 / 1_000_000
+cost
+cost.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)

@@ -1,0 +1,24 @@
+<li class="msg msg-{{ message.role }}">
+  <p class="msg-role">{% if message.role == "user" %}You{% else %}Atlas{% endif %}</p>
+  <div class="msg-body">{{ message.content|linebreaks }}</div>
+  {% if message.citations %}
+  <details class="sources" open>
+    <summary>Sources ({{ message.citations|length }})</summary>
+    <ol>
+      {% for c in message.citations %}
+      <li>{{ c.title }} — {{ c.section }}</li>
+      {% endfor %}
+    </ol>
+  </details>
+  {% endif %}
+  {% if message.role == "assistant" %}
+  <div class="feedback" role="group" aria-label="Was this answer helpful?">
+    <button type="button" class="fb" aria-pressed="false"
+      hx-post="{% url 'chat:feedback' message.pk %}" hx-vals='{"value": "up"}'
+      hx-swap="none">Helpful</button>
+    <button type="button" class="fb" aria-pressed="false"
+      hx-post="{% url 'chat:feedback' message.pk %}" hx-vals='{"value": "down"}'
+      hx-swap="none">Not helpful</button>
+  </div>
+  {% endif %}
+</li>

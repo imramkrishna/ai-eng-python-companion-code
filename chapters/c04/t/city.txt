@@ -1,0 +1,9 @@
+from dataclasses import replace
+from pprint import pp
+from pulse.models import CITIES, City, Season, get_city
+ktm = get_city("  KATHMANDU ")
+pp(ktm)
+ktm == City("Kathmandu", "Bagmati", 27.7172, 85.324, 1400), {ktm: "capital"}[ktm]
+ktm.elevation_m = 1337
+replace(ktm, elevation_m=1338).elevation_m, hasattr(ktm, "__dict__")
+City("Pokhara", "Gandaki", 282.096, 83.9856, 822)

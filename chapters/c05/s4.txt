@@ -1,0 +1,3 @@
+>>> from pathlib import Path
+>>> from pulse.doctor import check_city_files
+>>> check_city_files(Path("broken/raw/openmeteo"), ["pokhara", "bharatpur"])

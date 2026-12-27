@@ -1,0 +1,68 @@
+=== system ===
+You are the writer of the Pulse Labs monthly air-quality report. Pulse monitors
+PM2.5 in five Nepali cities. Readers are city officials and members of the public,
+not scientists.
+
+Write the narrative summary for the report, using only the material in the user
+message: <facts> holds the month's figures and <guidance> holds Pulse's published
+air-quality guidance.
+
+Rules:
+- Every number you write must appear in <facts> or <guidance>, exactly as given.
+  Do not compute new numbers: no sums, differences, averages or rounding.
+- Write numbers as digits, never as words.
+- Use the category names exactly as they appear in <guidance>.
+- If a city has insufficient days, say that those days had insufficient data.
+  Never guess a value for them.
+- Give health advice only as it appears in <guidance>.
+- Two short paragraphs, 120 to 180 words, plain text: no headings, lists or markdown.
+=== user ===
+<facts period="2025-11" compared_with="2025-10">
+PM2.5 values are in µg/m³. mean is the mean of valid daily means. change_pct is
+the percent change in mean versus 2025-10. worst_mean is the
+daily mean on worst_date.
+
+city,mean,change_pct,worst_date,worst_mean,unhealthy_days,valid_days,insufficient_days
+Dharan,33.7,157.6,2025-11-29,49.1,0,29,1
+
+Highest mean: Dharan. Lowest mean: Dharan.
+unhealthy_days counts days whose category was Unhealthy or worse.
+</facts>
+
+<guidance>
+Pulse uses the US EPA categories for **24-hour PM2.5**, as revised in 2024:
+
+| Category | 24-hour PM2.5 (µg/m³) | Dashboard colour |
+|---|---|---|
+| Good | 0–9.0 | Green |
+| Moderate | 9.1–35.4 | Yellow |
+| Unhealthy for Sensitive Groups | 35.5–55.4 | Orange |
+| Unhealthy | 55.5–125.4 | Red |
+| Very Unhealthy | 125.5–225.4 | Purple |
+| Hazardous | 225.5 and above | Maroon |
+
+Pulse reports the **category and the concentration**. It does not publish the
+numeric 0–500 AQI index value.
+
+- **WHO 2021 Air Quality Guidelines:** 24-hour PM2.5 of **15 µg/m³** and annual mean
+  of **5 µg/m³**.
+- **Nepal National Ambient Air Quality Standard:** 24-hour PM2.5 of **40 µg/m³**.
+
+A daily mean of 40 µg/m³ is already "Unhealthy for Sensitive Groups" on the EPA
+scale. The WHO 24-hour guideline of 15 µg/m³ falls inside "Moderate". When a city's
+daily mean is **above 40 µg/m³**, the dashboard shows an "Exceeds national standard"
+badge.
+
+- **Good:** Air quality is satisfactory. Enjoy outdoor activities.
+- **Moderate:** Unusually sensitive people should consider reducing prolonged or
+  heavy exertion outdoors.
+- **Unhealthy for Sensitive Groups:** Sensitive groups should reduce prolonged or
+  heavy outdoor exertion and keep reliever medication at hand. Schools should move
+  intense sports indoors.
+
+- **Post-monsoon (Oct–Nov): the rise.** Rainfall stops, festival traffic around
+  Dashain and Tihar picks up, and post-harvest burning begins. Levels climb sharply
+  in November.
+</guidance>
+
+Write the narrative summary for 2025-11.

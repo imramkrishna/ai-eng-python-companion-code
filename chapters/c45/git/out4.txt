@@ -1,0 +1,63 @@
+$ git switch -c feat/sse-answers
+Switched to a new branch 'feat/sse-answers'
+$ git commit -q -m "feat(api): stream answers over SSE"
+$ git commit -q -am "feat(api): send SSE heartbeats"
+$ git switch -q main
+$ git commit -q -am "docs: explain how to run tests"
+$ git switch -q feat/sse-answers
+$ git log --oneline --graph --all -5
+* 73c809a docs: explain how to run tests
+| * 3d6326b feat(api): send SSE heartbeats
+| * beeae9a feat(api): stream answers over SSE
+|/  
+*   488a9fb Merge branch 'exp/chunk-size'
+|\  
+| * b781a71 perf(rag): smaller chunks score higher on eval set
+$ git rebase main
+Rebasing (1/2)
+Rebasing (2/2)
+
+Successfully rebased and updated refs/heads/feat/sse-answers.
+$ git log --oneline --graph --all -5
+* abce4e5 feat(api): send SSE heartbeats
+* ba6012c feat(api): stream answers over SSE
+* 73c809a docs: explain how to run tests
+*   488a9fb Merge branch 'exp/chunk-size'
+|\  
+| * b781a71 perf(rag): smaller chunks score higher on eval set
+$ git commit -q --fixup=HEAD~1
+$ git log --oneline -4
+11f4ec6 fixup! feat(api): stream answers over SSE
+abce4e5 feat(api): send SSE heartbeats
+ba6012c feat(api): stream answers over SSE
+73c809a docs: explain how to run tests
+$ GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash main
+Rebasing (2/3)
+Rebasing (3/3)
+
+Successfully rebased and updated refs/heads/feat/sse-answers.
+$ git log --oneline -3
+ef3523c feat(api): send SSE heartbeats
+a426e7f feat(api): stream answers over SSE
+73c809a docs: explain how to run tests
+$ git show --stat --format="%h %s" HEAD~1 | cat
+a426e7f feat(api): stream answers over SSE
+
+ services/atlas_ai/stream.py | 3 +++
+ tests/test_stream.py        | 5 +++++
+ 2 files changed, 8 insertions(+)
+$ git switch -q main
+$ git merge --ff-only feat/sse-answers
+Updating 73c809a..ef3523c
+Fast-forward
+ services/atlas_ai/stream.py | 4 ++++
+ tests/test_stream.py        | 5 +++++
+ 2 files changed, 9 insertions(+)
+ create mode 100644 services/atlas_ai/stream.py
+ create mode 100644 tests/test_stream.py
+$ git log --oneline --graph -4
+* ef3523c feat(api): send SSE heartbeats
+* a426e7f feat(api): stream answers over SSE
+* 73c809a docs: explain how to run tests
+*   488a9fb Merge branch 'exp/chunk-size'
+|\  

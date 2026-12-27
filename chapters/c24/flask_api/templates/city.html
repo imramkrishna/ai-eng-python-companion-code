@@ -1,0 +1,7 @@
+<h1>{{ city }}: worst air days of 2025</h1>
+<ul>
+{% for day in days %}
+  <li>{{ day.date }}: {{ "%.1f"|format(day.pm25_mean) }} µg/m³
+      ({{ day.aqi_category }})</li>
+{% endfor %}
+</ul>

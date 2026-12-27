@@ -1,0 +1,17 @@
+>>> from functools import wraps
+>>> def logged(func):
+...     @wraps(func)  # copy __name__, __doc__, __module__... onto the wrapper
+...     def wrapper(*args, **kwargs):
+...         print(f"calling {func.__name__}{args}")
+...         return func(*args, **kwargs)
+...     return wrapper
+...
+>>> @logged
+... def c_to_f(celsius):
+...     """Convert Celsius to Fahrenheit."""
+...     return celsius * 9 / 5 + 32
+...
+>>> c_to_f.__name__, c_to_f.__doc__
+('c_to_f', 'Convert Celsius to Fahrenheit.')
+>>> c_to_f.__wrapped__(25)  # the original, undecorated function
+77.0

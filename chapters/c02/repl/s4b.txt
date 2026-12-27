@@ -1,0 +1,10 @@
+elevation = {"Kathmandu": 1400.0, "Pokhara": 822.0}
+elevation["Dharan"] = 349.0
+elevation["Lalitpur"]
+elevation.get("Lalitpur"), elevation.get("Lalitpur", 0.0)
+"Pokhara" in elevation, len(elevation)
+list(elevation.items())[:2]
+defaults = {"timezone": "Asia/Kathmandu", "hourly": "pm2_5"}
+defaults | {"hourly": "pm2_5,pm10"}
+{(27.7172, 85.324): "Kathmandu"}
+{["Kathmandu"]: 1400.0}

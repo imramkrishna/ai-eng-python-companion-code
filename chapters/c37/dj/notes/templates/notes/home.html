@@ -1,0 +1,9 @@
+<h1>Atlas search</h1>
+<p>You searched for: {{ q }}</p>
+<form method="post" action="/account/email/">
+  {% csrf_token %}
+  <input name="email" type="email"> <button>Save</button>
+</form>
+<script nonce="{{ csp_nonce }}">
+  document.querySelector("h1").textContent += " (ready)";
+</script>

@@ -1,0 +1,16 @@
+from datetime import date
+from pathlib import Path
+from pulse.sources import LegacyCSVSource
+path = Path("/tmp/legacy_sample.csv")
+path.write_text(
+    "City Name,Timestamp,Temp (C),PM2.5,Wind\n"
+    "kathmandu ,05/01/2025 00:00,-999.0,79.2,4.4 km/h\n"
+    "Lalitpur,05/01/2025 00:00,6.1,ERR,3.0 km/h\n"
+    "Kathmandu,2025-01-05 01:00,4.4,ERR,4.1 km/h\n"
+)
+legacy = LegacyCSVSource(path)
+frame = legacy.fetch("Kathmandu", date(2025, 1, 5), date(2025, 1, 5))
+frame[["time", "city", "temperature_2m", "wind_speed_10m", "pm2_5"]]
+for line_no, reason in legacy.rejected:
+    print(line_no, reason)
+

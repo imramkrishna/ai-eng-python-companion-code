@@ -1,0 +1,13 @@
+import textwrap
+from pulse.sources import DataSource
+class HalfDone(DataSource):
+    def fetch_all(self, city, start, end):  # wrong name: fetch is still abstract
+        ...
+
+for cls in (DataSource, HalfDone):
+    try:
+        cls()
+    except TypeError as exc:
+        print(textwrap.fill(str(exc), width=60))
+
+DataSource.__abstractmethods__

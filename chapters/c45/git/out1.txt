@@ -1,0 +1,46 @@
+$ git init atlas
+Initialized empty Git repository in /home/claude/work/c45/git/atlas/.git/
+$ git status --short
+?? README.md
+?? services/
+$ git add README.md services/
+$ git status --short
+A  README.md
+A  services/atlas_ai/settings.py
+$ git commit -m "chore: initial project skeleton"
+[main (root-commit) 3705c12] chore: initial project skeleton
+ 2 files changed, 5 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 services/atlas_ai/settings.py
+$ git cat-file -t HEAD
+commit
+$ git cat-file -p HEAD
+tree b22c9a0d880818944176251a34c9c65d9b568628
+author Asha Gurung <asha@pulselabs.example> 1741925700 +0545
+committer Asha Gurung <asha@pulselabs.example> 1741925700 +0545
+
+chore: initial project skeleton
+$ git cat-file -p b22c9a0
+100644 blob 05dfb438f141e8d06cc7992a9bbbff7deec62100	README.md
+040000 tree 8ea082d9245c3890fb4511c15aad2fd37c4e0805	services
+$ git cat-file -p HEAD:services
+040000 tree 818f03f8ed9123955b302b1df4022a054eb82d3d	atlas_ai
+$ git cat-file -p HEAD:README.md
+# Atlas
+
+Document + data assistant for Pulse Labs.
+$ git hash-object README.md
+05dfb438f141e8d06cc7992a9bbbff7deec62100
+$ echo "# Atlas" | git hash-object --stdin
+851f7e52fa196f3227596c1475b6fd19306fb960
+$ find .git/objects -type f | sort
+.git/objects/05/dfb438f141e8d06cc7992a9bbbff7deec62100
+.git/objects/37/05c12077eb7653c882811e36e5b1ffb5c790d7
+.git/objects/4b/14be01e4ae19bd2154dc6ea41a34f152208434
+.git/objects/81/8f03f8ed9123955b302b1df4022a054eb82d3d
+.git/objects/8e/a082d9245c3890fb4511c15aad2fd37c4e0805
+.git/objects/b2/2c9a0d880818944176251a34c9c65d9b568628
+$ cat .git/HEAD
+ref: refs/heads/main
+$ cat .git/refs/heads/main
+3705c12077eb7653c882811e36e5b1ffb5c790d7

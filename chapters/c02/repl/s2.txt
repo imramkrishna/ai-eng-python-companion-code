@@ -1,0 +1,7 @@
+reading = 21.5
+type(reading)
+reading = "21.5 °C"
+type(reading)
+"21.5" + 1
+type(len), type(type)
+(0.75).as_integer_ratio()

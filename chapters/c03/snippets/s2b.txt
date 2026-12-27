@@ -1,0 +1,14 @@
+>>> from closures import make_running_mean, make_threshold
+>>> kathmandu_mean = make_running_mean()
+>>> pokhara_mean = make_running_mean()  # independent state
+>>> [round(kathmandu_mean(v), 2) for v in (83.8, 120.4, 78.1)]
+[83.8, 102.1, 94.1]
+>>> pokhara_mean(40.0)
+40.0
+>>> kathmandu_mean.__code__.co_freevars
+('count', 'total')
+>>> [cell.cell_contents for cell in kathmandu_mean.__closure__]
+[3, 282.29999999999995]
+>>> unhealthy = make_threshold(55.4)
+>>> unhealthy(83.8), unhealthy(22.0)
+(True, False)

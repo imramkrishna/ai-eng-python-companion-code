@@ -1,0 +1,15 @@
+>>> from datetime import datetime
+>>> from hours import HourIterator, HourRange
+>>> it = HourIterator(datetime(2025, 1, 1, 22), datetime(2025, 1, 2, 1))
+>>> next(it)
+datetime.datetime(2025, 1, 1, 22, 0)
+>>> [h.strftime("%d %H:%M") for h in it]  # the loop continues where next() left off
+['01 23:00', '02 00:00']
+>>> list(it)  # exhausted: iterators are single-use
+[]
+>>> day = HourRange(datetime(2025, 1, 1), datetime(2025, 1, 2))
+>>> len(day), len(list(day)), len(list(day))  # reusable
+(24, 24, 24)
+>>> nums = [1, 2, 3]
+>>> iter(nums) is iter(nums), type(iter(nums)).__name__
+(False, 'list_iterator')

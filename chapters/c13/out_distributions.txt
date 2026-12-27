@@ -1,0 +1,11 @@
+fit: sigma=0.311, median=e^mu=76.0 µg/m³
+P(hour > 125.4) model=0.054 data=0.045
+95th percentile model=126.8 data=124.1
+
+p(bad day)=0.300, expected per 30 days=9.0
+P(10 or more bad days)=0.411
+
+rainy hours/day: mean=0.62, variance=0.67
+P(dry day) Poisson=0.537 data=0.559
+
+simulated P(10 or more)=0.409

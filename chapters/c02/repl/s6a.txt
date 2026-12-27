@@ -1,0 +1,15 @@
+lat, lon = (27.7172, 85.324)
+lat, lon = lon, lat
+lat, lon
+first, *middle, last = [7.2, 6.0, 6.3, 6.5, 8.1]
+first, middle, last
+date, _ = "2025-01-01 00:00:00".split()
+date
+cities = ["Kathmandu", "Pokhara", "Dharan"]
+temps = [7.2, 9.2, 12.7]
+for rank, (city, temp) in enumerate(zip(cities, temps, strict=True), start=1):
+    print(rank, city, temp)
+
+list(zip(cities, [7.2, 9.2], strict=True))
+print(*cities, sep=" | ")
+[*cities, "Lalitpur"]

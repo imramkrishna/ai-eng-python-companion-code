@@ -1,0 +1,20 @@
+/bulletin/2025-12-05.html allowed: True
+/drafts/2025-12-06.html allowed: False
+मिति: २०८२-०८-१९ (2025-12-05), 09:00 NPT
+code  name_ne  pm2_5  pm10           status
+ KTM काठमाडौं   88.4 141.0        Unhealthy
+ PKR    पोखरा   31.2  52.7         Moderate
+ BRT विराटनगर  112.9 190.3        Unhealthy
+ BHR   भरतपुर    NaN   NaN   Sensor offline
+ DHN     धरान   54.1  87.5 Unhealthy for SG
+http://127.0.0.1:8009/stations/ktm
+{'code': 'str', 'name_ne': 'str', 'pm2_5': 'float64', 'pm10': 'float64', 'status': 'str', 'url': 'str'}
+SourceError: could not download http://127.0.0.1:8009/bulletin/2025-11-30.html: 404
+Client Error: File not found for url: http://127.0.0.1:8009/bulletin/2025-11-30.html
+1
+   स्टेशन (Station)  PM2.5 (µg/m³)  PM10 (µg/m³)  अवस्था (Status)
+ काठमाडौं Kathmandu           88.4         141.0        Unhealthy
+      पोखरा Pokhara           31.2          52.7         Moderate
+विराटनगर Biratnagar          112.9         190.3        Unhealthy
+   भरतपुर Bharatpur            NaN           NaN   Sensor offline
+        धरान Dharan           54.1          87.5 Unhealthy for SG

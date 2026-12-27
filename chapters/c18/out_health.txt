@@ -1,0 +1,4 @@
+$ uv run python -m pulse.scheduler health; echo "exit=$?"
+BAD freshness    latest=2025-03-15 age=15164.7h
+BAD recent_runs  last 2: ['failed', 'failed']
+exit=1

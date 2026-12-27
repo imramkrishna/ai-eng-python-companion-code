@@ -1,0 +1,59 @@
+200 text/event-stream; charset=utf-8
+event: stage
+data: {"stage": "retrieve", "sources": 2}
+
+event: token
+data: {"text": "Backfill"}
+
+event: token
+data: {"text": " "}
+
+event: token
+data: {"text": "it"}
+
+event: token
+data: {"text": " "}
+
+event: token
+data: {"text": "[4]."}
+
+event: reset
+data: {"problems": ["it cites sources that do not exist: [4]"]}
+
+event: token
+data: {"text": "Page"}
+
+event: token
+data: {"text": " "}
+
+event: token
+data: {"text": "the"}
+
+event: token
+data: {"text": " "}
+
+event: token
+data: {"text": "Field"}
+
+event: token
+data: {"text": " "}
+
+event: token
+data: {"text": "Operations"}
+
+event: token
+data: {"text": " "}
+
+event: token
+data: {"text": "Lead"}
+
+event: token
+data: {"text": " "}
+
+event: token
+data: {"text": "[1]."}
+
+event: answer
+data: {"answer": "Page the Field Operations Lead [1].", "citations": [{"n": 1, "document_id": 4, "chunk_index": 2, "source": "pipeline-runbook.md > Alerts and what to do", "content": "PulseStationHeartbeatMissing: no heartbeat from a station for 30 minutes. Page the Field Operations Lead. Stations buffer 72 hours of readings locally."}], "route": "docs"}
+
+

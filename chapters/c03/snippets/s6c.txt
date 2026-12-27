@@ -1,0 +1,11 @@
+>>> def averager():
+...     total, count, mean = 0.0, 0, None
+...     while True:
+...         value = yield mean  # receive a value, hand back the mean
+...         total, count = total + value, count + 1
+...         mean = total / count
+...
+>>> avg = averager()
+>>> next(avg)  # "prime" it: run to the first yield
+>>> avg.send(80.0), avg.send(100.0), avg.send(30.0)
+(80.0, 90.0, 70.0)

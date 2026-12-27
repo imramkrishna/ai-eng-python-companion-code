@@ -1,0 +1,12 @@
+{% include "chat/_message.html" with message=question %}
+
+<article class="msg assistant pending" id="reply-to-{{ question.pk }}"
+         hx-ext="sse" sse-connect="{% url 'chat:stream' question.pk %}"
+         sse-close="done">
+  <div class="body" sse-swap="token" hx-swap="beforeend"></div>
+  <div hidden sse-swap="done" hx-target="closest article" hx-swap="outerHTML"></div>
+</article>
+
+{% if retitled %}
+  <h1 id="conversation-title" hx-swap-oob="true">{{ conversation.title }}</h1>
+{% endif %}

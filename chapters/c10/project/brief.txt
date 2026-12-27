@@ -1,0 +1,22 @@
+Mean PM2.5 by province and season (µg/m³)
+season    winter  pre-monsoon  monsoon  post-monsoon
+province                                            
+Bagmati     86.8         28.7     10.0          27.0
+Koshi       85.5         27.6      9.9          26.8
+Gandaki     46.1         19.4      9.9          19.0
+
+Monthly mean PM2.5 by city (µg/m³), winter months
+city   Bharatpur  Biratnagar  Dharan  Kathmandu  Pokhara   All
+month                                                         
+11          43.5        48.2    33.7       39.3     25.6  38.1
+12          85.4        92.9    60.8       72.6     42.3  70.8
+1          104.6       115.3    73.6       87.4     50.2  86.4
+2           92.6       102.8    67.1       79.0     45.9  77.4
+
+Worst 24-hour window per city
+      city               start                 end  pm25_24h
+Biratnagar 2025-01-10 16:00:00 2025-01-11 15:00:00     128.7
+ Bharatpur 2025-01-15 12:00:00 2025-01-16 11:00:00     121.2
+ Kathmandu 2025-01-08 12:00:00 2025-01-09 11:00:00      97.9
+    Dharan 2025-01-21 12:00:00 2025-01-22 11:00:00      84.0
+   Pokhara 2025-01-05 20:00:00 2025-01-06 19:00:00      59.1

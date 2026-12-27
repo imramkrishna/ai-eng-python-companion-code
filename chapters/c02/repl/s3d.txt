@@ -1,0 +1,7 @@
+pm25, rows, share = 83.847, 43800, 0.01612
+f"{pm25:.1f} µg/m³"
+f"[{'Pokhara':<10}][{pm25:>8.2f}][{pm25:^9.0f}]"
+f"{rows:,} rows, {share:.1%} missing, {pm25:+.1e}"
+f"{pm25=}", f"{pm25 = :.1f}"
+city = "Dharan"
+f"{city!r} has {len(city)} letters"

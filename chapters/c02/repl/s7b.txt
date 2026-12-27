@@ -1,0 +1,7 @@
+def add_problem(message, problems=[]):
+    problems.append(message)
+    return problems
+
+add_problem("Dharan: pm2_5 missing")
+add_problem("Pokhara: wind missing")
+add_problem.__defaults__

@@ -1,0 +1,7 @@
+kathmandu = [83.8, 120.4, 78.1]
+backup = kathmandu
+backup.append(999.0)
+kathmandu
+backup is kathmandu
+snapshot = kathmandu.copy()
+snapshot == kathmandu, snapshot is kathmandu

@@ -1,0 +1,53 @@
+$ git status --short
+?? .env
+?? .venv/
+?? data/
+?? models/
+?? notes.md
+?? services/atlas_ai/__pycache__/
+$ git status --short
+?? .env.example
+?? .gitignore
+?? notes.md
+$ git check-ignore -v .env models/reranker.onnx services/atlas_ai/__pycache__/settings.cpython-313.pyc
+.gitignore:14:.env	.env
+.gitignore:22:models/*	models/reranker.onnx
+.gitignore:2:__pycache__/	services/atlas_ai/__pycache__/settings.cpython-313.pyc
+$ git check-ignore -v .env.example || echo "not ignored"
+.gitignore:16:!.env.example	.env.example
+$ git add .gitignore .env.example
+$ git commit -q -m "chore: add gitignore for python, secrets and data"
+$ git add services/atlas_ai/settings.py
+$ git status --short
+MM services/atlas_ai/settings.py
+?? notes.md
+$ git diff --staged
+diff --git a/services/atlas_ai/settings.py b/services/atlas_ai/settings.py
+index 4b14be0..9b46db1 100644
+--- a/services/atlas_ai/settings.py
++++ b/services/atlas_ai/settings.py
+@@ -1,2 +1,3 @@
+ MODEL = "openai:gpt-5.4-mini"
+ CHUNK_SIZE = 800
++TOP_K = 6
+$ git diff
+diff --git a/services/atlas_ai/settings.py b/services/atlas_ai/settings.py
+index 9b46db1..33e0fd9 100644
+--- a/services/atlas_ai/settings.py
++++ b/services/atlas_ai/settings.py
+@@ -1,3 +1,4 @@
+ MODEL = "openai:gpt-5.4-mini"
+ CHUNK_SIZE = 800
+ TOP_K = 6
++DEBUG = True
+$ git restore services/atlas_ai/settings.py
+$ git status --short
+M  services/atlas_ai/settings.py
+?? notes.md
+$ git commit -m "feat(rag): retrieve six chunks per query"
+[main d92d3d6] feat(rag): retrieve six chunks per query
+ 1 file changed, 1 insertion(+)
+$ git log --oneline
+d92d3d6 feat(rag): retrieve six chunks per query
+c429683 chore: add gitignore for python, secrets and data
+3705c12 chore: initial project skeleton

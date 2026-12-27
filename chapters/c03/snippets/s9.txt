@@ -1,0 +1,16 @@
+>>> def logged(func):
+...     def wrapper(*args, **kwargs):
+...         print(f"calling {func.__name__}{args}")
+...         return func(*args, **kwargs)
+...     return wrapper
+...
+>>> @logged
+... def c_to_f(celsius):
+...     """Convert Celsius to Fahrenheit."""
+...     return celsius * 9 / 5 + 32
+...
+>>> c_to_f(25)
+calling c_to_f(25,)
+77.0
+>>> c_to_f.__name__, c_to_f.__doc__
+('wrapper', None)

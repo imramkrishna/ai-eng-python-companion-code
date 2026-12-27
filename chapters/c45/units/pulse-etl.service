@@ -1,0 +1,12 @@
+[Unit]
+Description=Pulse ETL run (one batch)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=pulse
+Group=pulse
+WorkingDirectory=/opt/pulse
+EnvironmentFile=/etc/pulse/pulse.env
+ExecStart=/opt/pulse/.venv/bin/python -m pulse.etl --run-date today

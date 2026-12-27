@@ -1,0 +1,73 @@
+name: atlas
+
+x-web-env: &web-env
+  POSTGRES_HOST: postgres
+  POSTGRES_DB: atlas
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY in .env}
+  DJANGO_DEBUG: "0"
+  DJANGO_ALLOWED_HOSTS: localhost,atlas.example.com
+  ATLAS_AI_URL: http://ai:8001
+  ATLAS_AI_SERVICE_TOKEN: ${ATLAS_AI_SERVICE_TOKEN:?set ATLAS_AI_SERVICE_TOKEN}
+  CELERY_BROKER_URL: redis://redis:6379/0
+  CELERY_RESULT_BACKEND: redis://redis:6379/1
+  MEDIA_ROOT: /srv/media
+
+services:
+  gateway:
+    image: nginx:1.29-alpine
+    ports: ["8080:80"]
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [web]
+
+  web:
+    build: ./web
+    command: gunicorn atlas_web.wsgi --bind 0.0.0.0:8000 --workers 3
+    environment: *web-env
+    volumes: [media:/srv/media]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_started}
+
+  worker:
+    build: ./web  # same image as web, different command
+    command: celery -A atlas_web worker --loglevel=INFO --concurrency=4
+    environment: *web-env
+    volumes: [media:/srv/media]
+    depends_on: [postgres, redis, ai]
+
+  beat:
+    build: ./web
+    command: celery -A atlas_web beat --loglevel=INFO --schedule=/tmp/beat-schedule
+    environment: *web-env
+    depends_on: [redis]
+
+  ai:
+    build: ./services/atlas_ai
+    command: uvicorn atlas_ai.app:app --host 0.0.0.0 --port 8001 --workers 2
+    environment:
+      ATLAS_AI_SERVICE_TOKEN: ${ATLAS_AI_SERVICE_TOKEN}
+      ATLAS_AI_DB_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@postgres/atlas
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes: [media:/srv/media:ro]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: atlas
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:8-alpine
+
+volumes:
+  pgdata:
+  media:

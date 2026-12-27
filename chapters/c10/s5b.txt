@@ -1,0 +1,13 @@
+>>> from timeit import timeit
+>>> def daily_range(g: pd.DataFrame) -> float:
+...     return g["pm2_5"].max() - g["pm2_5"].min()
+...
+>>> by_day = hourly.groupby(["city", "date"])
+>>> slow = by_day.apply(daily_range)
+>>> fast = by_day["pm2_5"].max() - by_day["pm2_5"].min()
+>>> slow.equals(fast)
+True
+>>> round(timeit(lambda: by_day.apply(daily_range), number=3) / 3, 3)
+0.495
+>>> round(timeit(lambda: by_day["pm2_5"].max() - by_day["pm2_5"].min(), number=3) / 3, 4)
+0.0047

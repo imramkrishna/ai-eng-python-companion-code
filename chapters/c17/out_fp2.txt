@@ -1,0 +1,6 @@
+       tbl        | n_rows |    digest    
+------------------+--------+--------------
+ readings         |  43800 | 2dd5f56ffe1c
+ daily_city_stats |   1825 | 853c4553ab5d
+(2 rows)
+

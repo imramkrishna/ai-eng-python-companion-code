@@ -1,0 +1,10 @@
+>>> from operator import itemgetter
+>>> annual = [("Kathmandu", 34.4), ("Pokhara", 22.7), ("Biratnagar", 41.7)]
+>>> max(annual, key=itemgetter(1))
+('Biratnagar', 41.7)
+>>> sorted(annual, key=lambda pair: pair[1], reverse=True)[0][0]
+'Biratnagar'
+>>> list(filter(lambda pair: pair[1] > 30, annual))
+[('Kathmandu', 34.4), ('Biratnagar', 41.7)]
+>>> [city for city, pm in annual if pm > 30]  # usually clearer
+['Kathmandu', 'Biratnagar']

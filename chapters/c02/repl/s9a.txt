@@ -1,0 +1,6 @@
+from units_v0 import isValid, parseWind
+isValid({"city": "Kathmandu", "temp": 0.0})
+isValid({"city": "Atlantis", "temp": 21.0})
+parseWind("ERR"), parseWind("ERR"), parseWind("4.1 km/h")
+parseWind.__defaults__
+parseWind("ERR km/h")

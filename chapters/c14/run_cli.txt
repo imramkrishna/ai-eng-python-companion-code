@@ -1,0 +1,12 @@
+$ uv run python -m pulse.eda data/pulse_hourly_2025.csv --group-col city
+wrote distributions  reports/eda/distributions.png
+wrote markdown       reports/eda/report.md
+wrote html           reports/eda/report.html
+
+Top findings:
+1. precipitation is seasonal: its monthly mean peaks in July at 80.1x the December low.
+2. pm2_5 is seasonal: its monthly mean peaks in January at 9.3x the July low.
+3. pm2_5 is missing 1.6% of values; the longest gap is 54 consecutive rows.
+4. pm2_5 and pm10 are nearly redundant (Spearman rho = 1.00).
+5. relative_humidity_2m and pm2_5 are strongly related (Spearman rho = -0.78).
+6. temperature_2m and pm2_5 are strongly related (Spearman rho = -0.67).

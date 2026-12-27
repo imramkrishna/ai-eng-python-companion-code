@@ -1,0 +1,9 @@
+>>> import warnings
+>>> from pulse.aqi import pm25_category
+>>> @warnings.deprecated("aqi_label() is deprecated; use pm25_category()")
+... def aqi_label(value: float) -> str:
+...     return pm25_category(value)
+...
+>>> aqi_label(12.0)
+>>> warnings.simplefilter("error")
+>>> aqi_label(12.0)

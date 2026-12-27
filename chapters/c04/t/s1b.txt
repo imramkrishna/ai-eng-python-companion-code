@@ -1,0 +1,8 @@
+class Batch:
+    values = []  # BUG: one list shared by every Batch
+    def add(self, value):
+        self.values.append(value)
+
+a, b = Batch(), Batch()
+a.add(42.0)
+b.values, a.values is b.values

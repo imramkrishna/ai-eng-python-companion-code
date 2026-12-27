@@ -1,0 +1,7 @@
+[bool(x) for x in (0, 0.0, "", [], {}, set(), None)]
+[bool(x) for x in (-1, 0.1, "0", "False", [0], {"a": None})]
+configured_limit = 0
+configured_limit or 100
+None or "Kathmandu"
+True + True, isinstance(True, int)
+sum(v is None for v in [7.2, None, 6.3, None])
